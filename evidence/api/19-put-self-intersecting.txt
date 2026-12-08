@@ -1,0 +1,44 @@
+# 19 put-self-intersecting
+
+Symmetric bow-tie: its signed area is zero. Which error wins?
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.1
+        ],
+        [
+          0.1,
+          0.3
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Площадь полосы должна быть больше нуля."
+}

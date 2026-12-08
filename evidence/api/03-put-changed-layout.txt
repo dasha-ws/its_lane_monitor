@@ -1,0 +1,180 @@
+# 03 put-changed-layout
+
+Changed layout: expect 200, a new revision and reset stats.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 1,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [
+        [
+          0.28,
+          0.31
+        ],
+        [
+          0.395,
+          0.31
+        ],
+        [
+          0.625,
+          0.98
+        ],
+        [
+          0.25,
+          0.98
+        ],
+        [
+          0.226,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Полоса 2",
+      "points": [
+        [
+          0.395,
+          0.31
+        ],
+        [
+          0.63,
+          0.31
+        ],
+        [
+          1.0,
+          0.84
+        ],
+        [
+          1.0,
+          0.98
+        ],
+        [
+          0.625,
+          0.98
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 200
+Content-Type: application/json
+
+{
+  "classes": [
+    {
+      "id": "car",
+      "name": "Легковой автомобиль",
+      "vehicle": true
+    },
+    {
+      "id": "truck",
+      "name": "Грузовик",
+      "vehicle": true
+    },
+    {
+      "id": "bus",
+      "name": "Автобус",
+      "vehicle": true
+    },
+    {
+      "id": "motorcycle",
+      "name": "Мотоцикл",
+      "vehicle": true
+    },
+    {
+      "id": "bicycle",
+      "name": "Велосипед",
+      "vehicle": true
+    },
+    {
+      "id": "pedestrian",
+      "name": "Пешеход",
+      "vehicle": false
+    },
+    {
+      "id": "animal",
+      "name": "Животное",
+      "vehicle": false
+    }
+  ],
+  "detector": "YOLOX-Tiny",
+  "duration": 121.2,
+  "error": null,
+  "fps": 12.6,
+  "frame": 17,
+  "height": 720,
+  "loop": 1,
+  "paused": false,
+  "recent": [],
+  "revision": 2,
+  "source_fps": 15.0,
+  "stats": {},
+  "status": "ready",
+  "video": "4.asf",
+  "video_time": 1.0666666666666667,
+  "width": 1280,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [
+        [
+          0.28,
+          0.31
+        ],
+        [
+          0.395,
+          0.31
+        ],
+        [
+          0.625,
+          0.98
+        ],
+        [
+          0.25,
+          0.98
+        ],
+        [
+          0.226,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Полоса 2",
+      "points": [
+        [
+          0.395,
+          0.31
+        ],
+        [
+          0.63,
+          0.31
+        ],
+        [
+          1.0,
+          0.84
+        ],
+        [
+          1.0,
+          0.98
+        ],
+        [
+          0.625,
+          0.98
+        ]
+      ]
+    }
+  ]
+}

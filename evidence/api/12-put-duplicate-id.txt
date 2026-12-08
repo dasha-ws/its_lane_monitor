@@ -1,0 +1,58 @@
+# 12 put-duplicate-id
+
+Two lanes with id 1: expect 400.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2,
+  "zones": [
+    {
+      "id": "1",
+      "name": "A",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1,
+          0
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "1",
+      "name": "B",
+      "points": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.6,
+          0.5
+        ],
+        [
+          0.6,
+          0.6
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Номера полос должны отличаться."
+}

@@ -1,0 +1,44 @@
+# 20 put-self-intersecting-asymmetric
+
+Asymmetric bow-tie (non-zero signed area): expect 400.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.4,
+          0.3
+        ],
+        [
+          0.4,
+          0.1
+        ],
+        [
+          0.1,
+          0.35
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Граница полосы пересекает саму себя."
+}

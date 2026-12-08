@@ -1,0 +1,17 @@
+# 29 get-health
+
+Health check (not in the API reference scope).
+
+## Request
+
+GET /api/health
+
+## Response
+
+HTTP 200
+Content-Type: application/json
+
+{
+  "application": "its-lane-monitor",
+  "status": "ready"
+}

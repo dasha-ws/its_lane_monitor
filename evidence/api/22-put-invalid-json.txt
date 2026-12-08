@@ -1,0 +1,19 @@
+# 22 put-invalid-json
+
+Body is not JSON: expect 400.
+
+## Request
+
+PUT /api/zones
+Content-Type: application/json
+
+{not json
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Укажите версию редактируемой разметки."
+}

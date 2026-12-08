@@ -1,0 +1,18 @@
+# 23 put-no-content-type
+
+Valid JSON without Content-Type: expect 400?
+
+## Request
+
+PUT /api/zones
+
+{"revision": 2, "zones": [{"id": "1", "name": "\u041f\u043e\u043b\u043e\u0441\u0430 1", "points": [[0.27, 0.31], [0.395, 0.31], [0.625, 0.98], [0.25, 0.98], [0.226, 0.62]]}, {"id": "2", "name": "\u041...
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Укажите версию редактируемой разметки."
+}

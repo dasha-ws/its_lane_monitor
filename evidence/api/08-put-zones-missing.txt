@@ -1,0 +1,20 @@
+# 08 put-zones-missing
+
+No zones field: expect 400.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Передайте список максимум из двух полос."
+}

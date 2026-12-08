@@ -1,0 +1,40 @@
+# 16 put-coordinate-out-of-range
+
+Coordinate 1.5: expect 400.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1.5,
+          0
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Каждая вершина должна иметь две координаты от 0 до 1."
+}

@@ -1,0 +1,40 @@
+# 10 put-bad-id
+
+Lane id 3: expect 400.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2,
+  "zones": [
+    {
+      "id": "3",
+      "name": "Полоса 3",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1,
+          0
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Номер полосы должен быть строкой «1» или «2»."
+}

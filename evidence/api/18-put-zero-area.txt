@@ -1,0 +1,40 @@
+# 18 put-zero-area
+
+Three points on one line: expect 400.
+
+## Request
+
+PUT /api/zones
+
+{
+  "revision": 2,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
+}
+
+## Response
+
+HTTP 400
+Content-Type: application/json
+
+{
+  "error": "Площадь полосы должна быть больше нуля."
+}
