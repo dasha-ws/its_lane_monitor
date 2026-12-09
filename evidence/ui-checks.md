@@ -1,25 +1,31 @@
-# UI checks (run against the app)
+# Проверки интерфейса запуском
 
-Date: 2026-12-09. Windows, Python 3.11, app started with `app.py --browser`, default video `4.asf`, default database.
-Browser: Claude desktop built-in browser, viewport 1100×690. Video paused at 00:57, loop 1, revision 1.
-The editor was always closed with ✕ (cancel). Revision stayed 1 and both lanes kept 5 points after every check.
+Дата: 09.12.2026. Windows, Python 3.11, приложение запущено командой `app.py --browser`, видео по умолчанию `4.asf`, база по умолчанию.
+Браузер: встроенный браузер приложения Claude, окно 1100×690. Видео на паузе на 00:57, цикл 1, ревизия 1.
+Проверки выполнял агент (Claude). Редактор каждый раз закрывался крестиком ✕ без сохранения. После всех проверок ревизия осталась 1, у обеих полос по 5 вершин.
 
-| # | Check | Result | Code |
-|---|---|---|---|
-| 1 | "Изменить полосы" opens the editor with lane 1 selected and its 5 points | ✅ | `static/app.js:279-284` |
-| 2 | Keyboard: focus the video, arrows move a cross cursor, Enter adds a point (5 → 6) | ✅ | `static/app.js:327-341` |
-| 3 | Backspace undoes the last change (6 → 5) | ✅ | `static/app.js:329` |
-| 4 | Dragging the top vertex of lane 1 up moves its dashed counting line up (y 236.8 → 218.8 px in the overlay) | ✅ | `static/app.js:127-131` |
-| 5 | Moving a vertex that is not the top or bottom one does not move the line: the line is at 55 % of the polygon height | ✅ | `static/app.js:128-130`, `zones.py:123` |
-| 6 | "Очистить" removes all points of the selected lane | ✅ | `static/app.js:300` |
-| 7 | A lane with 2 points shows "Полоса 1 требует минимум три точки." and disables "Сохранить разметку" | ✅ | `static/app.js:196-199` |
-| 8 | ✕ closes the editor without saving: revision unchanged | ✅ | `static/app.js:285` |
-| 9 | Filter "Транспорт" hides "Животное" and "Пешеход"; "Все объекты" shows all 7 classes | ✅ | `static/app.js:168`, `engine/detector.py:15-26` |
-| 10 | "Последние проезды" shows 8 rows: class, lane, loop, time in the recording | ✅ | `static/app.js:175-178` |
+Способ — как именно агент совершал действие:
 
-Side observations:
+- **клик** — нажатие по элементу инструментом браузера;
+- **клавиша** — настоящее нажатие клавиши;
+- **скрипт** — вызов на странице: `element.click()`, смена значения списка с событием `change` или события указателя `pointerdown` / `pointermove`.
 
-- In the class table "Мотоцикл" and "Велосипед" get the same icon: one rule matches both `cycle` and `мото` (`static/app.js:50`). Cosmetic.
-- A misplaced drag on the video adds a new point instead of moving a vertex: only the 12 px circle around a vertex starts a drag (`static/app.js:135, 312-317`).
+| № | Проверка | Способ | Итог | Код |
+|---|---|---|---|---|
+| 1 | «Изменить полосы» открывает редактор: выбрана «Полоса 1», видны её 5 вершин | клик | ✅ | `static/app.js:279-284` |
+| 2 | Клавиатура: после фокуса на видео стрелки двигают перекрестие, Enter добавляет вершину (5 → 6). Шаг перекрестия не измерялся, Shift не нажимался | клавиша | ✅ | `static/app.js:327-341` |
+| 3 | Backspace отменяет последнее изменение (6 → 5) | клавиша | ✅ | `static/app.js:329` |
+| 4 | Если поднять верхнюю вершину полосы 1, пунктирная линия поднимается вслед (y 236,8 → 218,8 px в слое разметки). Перетаскивание мышью по экранным координатам промахнулось мимо вершины, см. случай 3 в `agent-mistakes.md` | скрипт: `pointerdown` на вершине, `pointermove` на слое | ✅ | `static/app.js:127-131, 309-325` |
+| 5 | Если сдвинуть вершину, которая не самая верхняя и не самая нижняя, линия не двигается: она стоит на 55 % высоты полосы | скрипт: `pointerdown`, `pointermove` | ✅ | `static/app.js:128-130`, `zones.py:123` |
+| 6 | «Очистить» удаляет все вершины выбранной полосы. Отмена после «Очистить» не проверялась | скрипт: `click()` | ✅ | `static/app.js:300` |
+| 7 | У полосы с 2 вершинами появляется «Полоса 1 требует минимум три точки.», кнопка «Сохранить разметку» недоступна | скрипт для «Очистить», клавиши для вершин | ✅ | `static/app.js:196-199` |
+| 8 | ✕ закрывает редактор без сохранения: ревизия не меняется | скрипт: `click()`, затем запрос `GET /api/state` | ✅ | `static/app.js:285` |
+| 9 | Фильтр «Транспорт» скрывает «Животное» и «Пешеход», «Все объекты» показывает все 7 классов | скрипт: смена значения списка | ✅ | `static/app.js:168`, `engine/detector.py:15-26` |
+| 10 | «Последние проезды» показывают записи в формате: класс, полоса, цикл, время в записи. На скриншоте `docs/img/ui-stats.png` видно 7 полных строк, восьмая обрезана краем окна. Лимит в 8 строк — по коду (`static/app.js:175`), запуском не пересчитывался | осмотр скриншота | ✅ формат строк | `static/app.js:175-178` |
 
-Screenshots: `docs/img/ui-main.png`, `ui-stats.png`, `ui-stats-all.png`, `ui-editor.png`, `ui-editor-error.png` (800 px wide).
+Попутные наблюдения:
+
+- В таблице классов у «Мотоцикла» и «Велосипеда» одна иконка: одно правило ловит и `cycle`, и `мото` (`static/app.js:50`). Способ — осмотр скриншота `docs/img/ui-stats-all.png`. Косметика.
+- Если промахнуться мимо вершины при перетаскивании, на видео появляется новая вершина: перетаскивание начинается только в круге 12 px вокруг вершины (`static/app.js:135, 312-317`).
+
+Скриншоты: `docs/img/ui-main.png`, `ui-stats.png`, `ui-stats-all.png`, `ui-editor.png`, `ui-editor-error.png` (ширина 800 px).
