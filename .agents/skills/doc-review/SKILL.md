@@ -9,6 +9,7 @@ description: Independent read-only review of an ITS Lane Monitor («Поток»
 
 - Run this review in a session where the reviewed document was not created or edited. In Claude Code, use the `doc-reviewer` subagent. In Codex or Cursor, open a new chat and invoke this skill.
 - Do not edit, create or delete files. Report only. A suggested fix is text in the report.
+- Read `AGENTS.md` and the documents under review from disk with the Read tool; do not rely on copies in your context.
 - If `AGENTS.md` exists, apply its rules too. If it conflicts with this file, report the conflict.
 - Write the report in the language of the request.
 

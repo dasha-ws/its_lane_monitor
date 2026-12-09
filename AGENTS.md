@@ -7,6 +7,7 @@ Rules for any agent (Claude Code, Codex, Cursor) that writes specs and docs here
 - Current behaviour: the code is the truth; if it looks like a bug, describe it and add a question to `review-questions.md`.
 - Future changes (spec-driven development, SDD): the spec is the truth; code and docs follow the approved spec.
 - For current behaviour, strongest first: code (`*.py`, `engine/`, `static/`) → `evidence/api/` and `evidence/ui-checks.md` → `specs/lane-counting/spec.md` → `README.md` and comments. Session logs and `evidence/agent-mistakes.md` are hints, not sources.
+- Write user documentation from the spec; use the code and `evidence/` to verify facts and to cover topics outside its scope. If sources disagree, follow the current-behaviour and future-change rules above.
 - Every statement in `docs/` rests on a spec criterion, the code, `evidence/api/` or `evidence/ui-checks.md`, or a named outside source: mark it `<!-- AC-05 -->`, `<!-- app.py:78-82 -->`, `<!-- evidence/api/04 -->` or, for an outside source, `<!-- source: task statement -->`.
 
 ## Marking statements
@@ -34,6 +35,7 @@ Then update the `<!-- AC-xx -->` and `<!-- file:lines -->` comments and all lang
 - Short sentences, one fact each: Russian in informational style, English in plain English with British spelling (behaviour, colour).
 - `docs/user-guide.md` is Russian; `docs/user-guide.en.md` and `docs/api.md` are English; translations add a suffix: `.pt.md`, `.ar.md`.
 - Screenshots: `docs/img/`, taken from a run, shared by all languages; the text explains the Russian labels.
+- No visible ✅, 📖 or ❓ in `docs/`; describe behaviour from open questions as observed, without advice that answers the developers.
 
 ## Glossary RU → EN
 
