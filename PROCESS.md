@@ -41,7 +41,27 @@ The script saves a PNG of the whole visible window whose title contains «Пот
 
 ## After a change
 
+These steps are mandatory; `AGENTS.md`, "Updating docs after a change", gives only a summary.
+
+### Three checks before updating docs
+
+Find the changed criteria with `git diff <base> -- specs/lane-counting/spec.md`, where `<base>` is the last commit that changed the docs text (`git log -1 -- "docs/*.md"`), or the commit the user names. Update docs only if all three checks pass:
+
+1. The spec change is approved: merged into `main` or confirmed in writing by the product owner. A commit made by the documenting agent is not an approval. If unclear, ask the user. Behaviour changed but the spec did not: stop and ask, it may be a bug. Code changed, behaviour the same (refactoring): only recount the `<!-- file:lines -->` comments.
+2. The code matches the new spec. If not: stop, mark the doubtful statement ❓ in the spec without editing the approved text and add the question to `review-questions.md`; no docs update.
+3. The behaviour is confirmed: ✅ by a run, or 📖 read in the code (enough for docs).
+
+### Updating the docs
+
+Then update the docs as below; do the same when a developer answers a question:
+
 - Update the `<!-- AC-xx -->` places of the changed criteria and every `<!-- file:lines -->` that points to changed code; recount line numbers in every doc that cites the changed code.
 - Update all language versions at once: `docs/user-guide.md`, `docs/user-guide.en.md`, `docs/api.md` and every `.pt.md` and `.ar.md` file. Translations keep the source's comments. Take terms from the glossary in `AGENTS.md`; if one is missing, add it to the glossary first.
 - If a language file does not exist yet, do not create it unless the user asks.
-- When a developer answers a question in `review-questions.md`, change its ❓ in the spec to ✅ or 📖, then update the docs with the same three checks in `AGENTS.md`, "Updating docs after a change".
+- When a developer answers a question in `review-questions.md`, change its ❓ in the spec to ✅ or 📖, then update the docs with the same three checks above.
+
+## Interface wording
+
+This section is mandatory; it completes the glossary in `AGENTS.md`.
+
+UI texts and API errors say: зона = полоса («Зона не задана» → "Lane not set"); контур, граница полосы = the lane's outline, not the lane; точки and вершины both = vertex; пунктирная линия = counting line; версия разметки (API error only) = revision; Транспорт = vehicle (ТС); Статистика is the UI word for statistics, «Учёт транспорта» is the counts panel; подсчёт = the counting process, a new layout starts a new one. «Ревизия», «контрольная линия» and «трек» do not appear in the UI. In the Russian user guide use the UI words; use glossary terms in the spec and in English text.

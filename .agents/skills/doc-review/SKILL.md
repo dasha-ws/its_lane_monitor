@@ -10,7 +10,7 @@ description: Independent read-only review of an ITS Lane Monitor («Поток»
 - Run this review in a session where the reviewed document was not created or edited. In Claude Code, use the `doc-reviewer` subagent. In Codex or Cursor, open a new chat and invoke this skill.
 - Do not edit, create or delete files. Report only. A suggested fix is text in the report.
 - Read `AGENTS.md` and the documents under review from disk with the Read tool; do not rely on copies in your context.
-- If `AGENTS.md` exists, apply its rules too. If it conflicts with this file, report the conflict.
+- If `AGENTS.md` exists, apply its rules too. If it conflicts with this file, report the conflict. Also read from disk and apply the mandatory sections of `PROCESS.md` that the task needs: "Interface wording" when checking terminology; "After a change" and "Running checks" when checking a docs update.
 - Write the report in the language of the request.
 
 ## Sources of truth, strongest first
@@ -27,7 +27,7 @@ description: Independent read-only review of an ITS Lane Monitor («Поток»
 3. **Marks.** ✅ is valid only for a statement that is visible in the cited evidence file, and the method must be named if it is weaker than the user action (events instead of a mouse, API instead of UI, API response instead of database content). Anything else under ✅ must be 📖. Every ❓ must point to an existing question in `review-questions.md`.
 4. **Silent fixes.** Odd behaviour described as intended, smoothed over or "corrected" in the text, without a question in `review-questions.md`.
 5. **AC comments.** Every `<!-- AC-xx -->` must point to an existing criterion in `specs/lane-counting/spec.md`, and the text next to it must match that criterion. `<!-- evidence/api/NN -->` and `<!-- source: … -->` comments are allowed too, as in `AGENTS.md`. A statement in `docs/` with no spec criterion, code, `evidence/` or named outside source behind it (for example "per the task statement") is a finding.
-6. **Docs update after a change.** If the request is a docs update after a code or spec change, check the three conditions in `AGENTS.md`, section "Updating docs after a change", and that every existing language version is updated.
+6. **Docs update after a change.** If the request is a docs update after a code or spec change, check the three conditions in full in `PROCESS.md`, section "After a change", subsection "Three checks before updating docs", and that every existing language version is updated.
 7. **Scope.** Check completeness only against the scope given in the request.
 8. **Wording.** Report only if it changes meaning or misleads the reader.
 
