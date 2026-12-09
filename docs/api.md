@@ -168,6 +168,8 @@ Passages of earlier revisions stay in the database but are no longer returned. <
 
 `200` with the full state, the same as `GET /api/state`. <!-- AC-13 --> <!-- app.py:63 -->
 
+The request does not wait for the video to reach a new frame. The state is built when the request is handled. <!-- app.py:58-63 --> `revision`, `zones` and `stats` already describe the new layout. <!-- monitor.py:107-117 --> <!-- monitor.py:99-105 --> <!-- evidence/api/03 --> `frame`, `video_time`, `fps` and `loop` keep the values of the last processed frame. <!-- monitor.py:208-212 --> <!-- evidence/api/01 --> <!-- evidence/api/03 --> The video worker takes the new layout when it starts its next frame. <!-- monitor.py:174 --> <!-- monitor.py:185-186 --> A frame that was already being processed under the old revision is not counted. <!-- monitor.py:201-202 -->
+
 ### Example: changed layout
 
 The first vertex of lane 1 moved from `0.27` to `0.28`. Revision 1 becomes 2, and `stats` and `recent` are empty. <!-- evidence/api/03 -->

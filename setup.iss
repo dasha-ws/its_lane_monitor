@@ -32,7 +32,7 @@ Type: files; Name: "{app}\assets\detector\model.meta"
 [Files]
 Source: "Start.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "*.py"; DestDir: "{app}"; Flags: ignoreversion
-Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "README.original.md"; DestDir: "{app}"; DestName: "README.md"; Flags: ignoreversion
 Source: "requirements.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "assets\*"; DestDir: "{app}\assets"; Flags: ignoreversion recursesubdirs
 Source: "engine\*"; DestDir: "{app}\engine"; Excludes: "__pycache__,*.pyc"; Flags: ignoreversion recursesubdirs

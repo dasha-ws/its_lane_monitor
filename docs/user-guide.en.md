@@ -8,7 +8,7 @@ ITS Lane Monitor («Поток») plays a video in a loop, detects objects insid
 
 ## 1. Starting the app
 
-You need Windows x64 and Python 3.11. <!-- README.md:9 -->
+You need Windows x64 and Python 3.11. <!-- README.original.md:11 -->
 
 1. Open PowerShell in the app folder.
 2. Install the dependencies:
@@ -16,14 +16,14 @@ You need Windows x64 and Python 3.11. <!-- README.md:9 -->
    ```powershell
    py -3.11 -m pip install -r requirements.txt
    ```
-   <!-- README.md:12 -->
+   <!-- README.original.md:14 -->
 
 3. Start the app:
 
    ```powershell
    py -3.11 app.py --browser
    ```
-   <!-- README.md:13 -->
+   <!-- README.original.md:15 -->
 
 The `--browser` flag opens the monitoring page in the browser. <!-- app.py:82 --> <!-- app.py:106-107 --> The page address is `http://127.0.0.1:8765`. <!-- app.py:81 --> <!-- app.py:86 --> If ITS Lane Monitor is already running on this port, the command with `--browser` only opens its page, and `--video` and `--data-dir` are not applied. <!-- app.py:87-93 --> First stop the earlier instance (Ctrl+C) or set another port with the `--port` flag. <!-- app.py:81 --> If another program uses the port, the app reports it. <!-- app.py:101-103 -->
 
@@ -109,7 +109,7 @@ The video plays in a loop. The loop number is shown under the video: **Цикл 
 ### The «Учёт транспорта» (Vehicle count) panel
 
 - **Всего проездов ТС** (Total vehicle passages): vehicle passages in both lanes. Pedestrians and animals are not included. <!-- AC-15 -->
-- **Полоса 1** (Lane 1), **Полоса 2** (Lane 2): vehicle passages in the lane and its share in per cent. If the lane is not marked, it says **Зона не задана** (Lane not set). <!-- AC-15 --> <!-- static/app.js:160 -->
+- **Полоса 1** (Lane 1), **Полоса 2** (Lane 2): vehicle passages in the lane and its share in per cent. If the lane is marked but there are no vehicle passages yet in either lane, it says **Зона задана** (Lane set) instead of the percentage. <!-- static/app.js:154-160 --> If the lane is not marked, it says **Зона не задана** (Lane not set). <!-- AC-15 --> <!-- static/app.js:160 -->
 - **Чаще всего проезжали** (Most frequent): up to three kinds of vehicle with the highest counts. <!-- AC-15 -->
 
 ### The «Статистика по классам» (Statistics by class) table

@@ -7,5 +7,4 @@ __pycache__/
 *.pyc
 data-test/
 data-ui/
-tools/.shot*
 .claude/settings.local.json

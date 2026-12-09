@@ -16,7 +16,6 @@ Python means Python 3.11 with the app dependencies installed (`py -3.11 -m pip i
 
 - `--spawn` starts a separate app instance on port 8770 (`--port` changes it) with a fresh `data-test/` folder, runs the probe and stops the instance (`tools/api_probe.py:61-92`). The working `data/` folder is not touched.
 - The script deletes `evidence/api/` and writes it again: one file per case plus `summary.md` (`tools/api_probe.py:97`). After a run, recheck every ✅ and every `evidence/api/NN` reference in the spec and in `docs/`; the numbers follow the order of cases in the script.
-- Do not use `tools/run_api_probe.cmd` from an agent: it ends with `pause` and waits for a key press.
 
 ### UI
 

@@ -18,7 +18,7 @@ description: Independent read-only review of an ITS Lane Monitor («Поток»
 1. Code: `*.py`, `engine/`, `static/`. A spec of current behaviour must describe the code as it is. If the code looks like a bug, the document must still describe it and raise a question in `review-questions.md`.
 2. `evidence/`: saved results of runs (`evidence/api/*.txt`, `evidence/ui-checks.md`).
 3. `specs/lane-counting/spec.md`, for documents derived from it.
-4. `README.md` and comments in code: weakest, check against the code.
+4. `README.original.md` (the app's own README; `README.md` is an overview of the task result, not a source) and comments in code: weakest, check against the code.
 
 ## What to check
 
