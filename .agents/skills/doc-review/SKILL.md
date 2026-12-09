@@ -1,6 +1,6 @@
 ---
 name: doc-review
-description: Independent read-only review of a Potok spec or documentation file against the code and the evidence/ folder. Use in a session where the document was NOT written. Returns findings with file:line proof and a verdict PASS, FAIL or NOT VERIFIED. Never edits any file.
+description: Independent read-only review of an ITS Lane Monitor («Поток») spec or documentation file against the code and the evidence/ folder. Use in a session where the document was NOT written. Returns findings with file:line proof and a verdict PASS, FAIL or NOT VERIFIED. Never edits any file.
 ---
 
 # doc-review
@@ -25,8 +25,10 @@ description: Independent read-only review of a Potok spec or documentation file 
 2. **Invented behaviour.** Any feature, parameter, limit or message that is not in the code is a blocking finding.
 3. **Marks.** ✅ is valid only for a statement that is visible in the cited evidence file, and the method must be named if it is weaker than the user action (events instead of a mouse, API instead of UI, API response instead of database content). Anything else under ✅ must be 📖. Every ❓ must point to an existing question in `review-questions.md`.
 4. **Silent fixes.** Odd behaviour described as intended, smoothed over or "corrected" in the text, without a question in `review-questions.md`.
-5. **Scope.** Check completeness only against the scope given in the request.
-6. **Wording.** Report only if it changes meaning or misleads the reader.
+5. **AC comments.** Every `<!-- AC-xx -->` must point to an existing criterion in `specs/lane-counting/spec.md`, and the text next to it must match that criterion. `<!-- evidence/api/NN -->` and `<!-- source: … -->` comments are allowed too, as in `AGENTS.md`. A statement in `docs/` with no spec criterion, code, `evidence/` or named outside source behind it (for example "per the task statement") is a finding.
+6. **Docs update after a change.** If the request is a docs update after a code or spec change, check the three conditions in `AGENTS.md`, section "Updating docs after a change", and that every existing language version is updated.
+7. **Scope.** Check completeness only against the scope given in the request.
+8. **Wording.** Report only if it changes meaning or misleads the reader.
 
 ## Severity and verdict
 
