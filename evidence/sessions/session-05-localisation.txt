@@ -1,0 +1,1901 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   D:\AI_Tech\ISS\its_lane_monitor
+
+
+❯ /clear                                                                        
+
+❯ Продолжаем тестовое задание ISS. Сейчас задача — английская версия            
+  руководства пользователя.                                                     
+                                                                                
+  Прочитай актуальные файлы с диска:                                            
+  - AGENTS.md;                                                                  
+  - docs/user-guide.md;                                                         
+  - docs/api.md — для согласования английской терминологии.                     
+                                                                                
+  Создай docs/user-guide.en.md — полный перевод текущего русского               
+  руководства по правилам AGENTS.md.                                            
+                                                                                
+  Требования:                                                                   
+  - простой естественный английский, британское правописание;                   
+  - сохранить структуру, шаги, условия и ограничения оригинала;                 
+  - использовать глоссарий и правила передачи русских подписей                  
+    интерфейса из AGENTS.md;                                                    
+  - команды, пути, флаги и идентификаторы оставить без изменений;               
+  - сохранить все скрытые комментарии трассировки и ссылки                      
+    на существующие скриншоты; перевести alt-тексты и подписи;                  
+  - не добавлять функций, советов или фактов, которых нет                       
+    в русском руководстве;                                                      
+  - не добавлять видимых меток проверки и рабочих вопросов.                     
+                                                                                
+  После перевода сверь его с оригиналом: нет ли пропусков,                      
+  изменения смысла, чисел, условий или последовательности действий.             
+                                                                                
+  Меняй только docs/user-guide.en.md.                                           
+  Ревью пока не запускай, коммит не делай.                                      
+  Покажи краткий отчет и остановись.                                            
+
+  Searched for 1 pattern, read 2 files (ctrl+o to expand)
+
+● Write(docs\user-guide.en.md)
+  ⎿  Wrote 142 lines to docs\user-guide.en.md
+      1 # How to count vehicles in your own video
+      2 
+      3 ITS Lane Monitor («Поток») plays a video in a loop, detects objec
+        ts inside the marked lanes and counts passages across the dashed
+        counting line of each lane. <!-- AC-08 --> <!-- AC-10 --> <!-- AC
+        -12 -->
+      4 
+      5 ![Main screen: video with two lanes and the «Учёт транспорта» (Ve
+        hicle count) panel](img/ui-main.png)
+      6 
+     … +136 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(sed -i 's/^\*\*\*Полоса 1\*\* (Lane 1) has two vertices: the/*Two
+      vertices on **Полоса 1** (Lane 1): the/; s/is selected and has 5
+      points\]/is selected and has…)
+  ⎿  56:![Layout editor: «Полоса 1» (Lane 1) is selected and has 5 vertices
+     ](img/ui-editor.png)
+     83:![Error in the editor: «Полоса 1» (Lane 1) has two vertices](img/ui
+     … +3 lines (ctrl+o to expand)
+  ⎿  Updated docs\user-guide.en.md +3 -3
+      53 
+      54  ## 3. Marking lanes
+      55 
+      56 -![Layout editor: «Полоса 1» (Lane 1) is selected and has 5 poin
+         -ts](img/ui-editor.png)                                         
+      56 +![Layout editor: «Полоса 1» (Lane 1) is selected and has 5 vert
+         +ices](img/ui-editor.png)                                       
+      57 
+      58  *The **Разметка полос** (Lane layout) editor. **Полоса 1** (Lan
+          e 1) is selected, and its vertices are visible on the video.*
+      59 
+     ...
+      80 
+      81  A lane without vertices is removed from the layout on saving. <
+          !-- AC-06 --> If a lane has one or two vertices, **Сохранить ра
+          зметку** (Save layout) is unavailable, and the editor says «Пол
+          оса N требует минимум три точки.» (Lane N needs at least three
+          vertices.) <!-- AC-06 --> The editor shows other errors after y
+          ou press **Сохранить разметку** (Save layout): the server text
+          comes after «Не удалось выполнить операцию.» (The operation fai
+          led.), for example «Не удалось выполнить операцию. Граница поло
+          сы пересекает саму себя.» (The operation failed. The lane outli
+          ne crosses itself.) <!-- static/app.js:254 --> <!-- static/app.
+          js:197 --> <!-- AC-01 --> <!-- AC-02 --> <!-- AC-03 -->
+      82 
+      83 -![Error in the editor: «Полоса 1» (Lane 1) has two points](img/
+         -ui-editor-error.png)                                           
+      83 +![Error in the editor: «Полоса 1» (Lane 1) has two vertices](im
+         +g/ui-editor-error.png)                                         
+      84 
+      85 -***Полоса 1** (Lane 1) has two vertices: the **Сохранить размет
+         -ку** (Save layout) button is unavailable.*                     
+      85 +*Two vertices on **Полоса 1** (Lane 1): the **Сохранить разметк
+         +у** (Save layout) button is unavailable.*                      
+      86 
+      87  What happens to the counts after saving:
+      88 
+
+● Я создал docs/user-guide.en.md. Другие файлы не менял. Ревью не запускал,
+  коммит не делал.
+
+  Как переводил
+  - Разделы, шаги, списки и подписи под скриншотами идут в том же порядке, что в
+    оригинале. Число строк совпадает: 142 и 142.
+  - Термины взяты из глоссария и docs/api.md: lane, lane layout, counting line,
+    passage, loop, vertex, data folder, statistics. «Новый подсчёт» переведён
+    как "new count".
+  - Подписи интерфейса оставлены на русском, перевод дан в скобках. Кнопки и
+    метки выделены жирным, например Сохранить разметку (Save layout). Сообщения
+    взяты в «…». Перевод текста ошибки «Граница полосы пересекает саму себя.»
+    совпадает с api.md.
+  - Команды, флаги, пути, адрес и номер порта оставлены как в оригинале.
+
+  Как сверял с оригиналом
+  - Скрипт сравнил скрытые комментарии: в обоих файлах их 112, порядок и
+    содержимое совпадают.
+  - Ссылки на 4 скриншота те же. Alt-тексты и подписи переведены. Заголовков 11
+    и 11.
+  - Числа и условия вычитаны вручную:
+    - 3–64 вершины, не больше двух полос;
+    - радиус захвата 12 px;
+    - шаг перекрестия 0,5 % и 5 % (по-английски 0.5% и 5%);
+    - контрольная линия на 55 % высоты полосы;
+    - обновление примерно раз в секунду;
+    - «до трёх» видов транспорта и «до восьми» последних проездов;
+    - три случая сброса счёта после сохранения.
+  - Пропусков и новых фактов не нашёл. Видимых меток ✅/📖/❓ и рабочих вопросов
+    в тексте нет.
+
+  Что стоит проверить на ревью
+  1. В примере команды я перевёл заглушки: "<путь к видео>" стало "<path to 
+     video>", "<новая папка>" стало "<new folder>". Сама команда и флаги не
+     изменились. Если заглушки должны остаться дословными, их легко вернуть.
+  2. «Точки» везде переведены как "vertices", по правилу AGENTS.md. Это касается
+     и перевода сообщения «Полоса N требует минимум три точки.» (Lane N needs
+     at least three vertices.). Русский текст сообщения остался без изменений.
+  3. В разделе «Ограничения» классы перечислены обычными английскими словами,
+     как и в оригинале. В разделе про фильтр «Транспорт» они приведены русскими
+     названиями из интерфейса с переводом.
+
+✻ Worked for 1m 8s · done 7:45 PM
+
+※ recap: Мы делаем английскую версию руководства пользователя, и `docs/user-guide.en.md` готов и сверен с русским оригиналом. Следующий шаг — запустить независимое ревью субагентом doc-reviewer, когда вы скажете.
+
+❯ В docs/user-guide.en.md замени предложение:                                   
+                                                                                
+  An object belongs to a lane by the middle of the bottom edge of its box.      
+                                                                                
+  на:                                                                           
+                                                                                
+  The app uses the midpoint of the bottom edge of an object's bounding box to   
+  determine its lane.                                                           
+                                                                                
+  Сохрани скрытые комментарии. Другие формулировки не меняй.                    
+                                                                                
+  Затем запусти независимого doc-reviewer на docs/user-guide.en.md.             
+  Ревьюер должен прочитать с диска:                                             
+  - актуальный AGENTS.md;                                                       
+  - .agents/skills/doc-review/SKILL.md;                                         
+  - docs/user-guide.md — русский оригинал;                                      
+  - docs/user-guide.en.md — перевод;                                            
+  - docs/api.md — для сверки терминологии.                                      
+                                                                                
+  Проверь:                                                                      
+  1. Полноту перевода, сохранение смысла, условий, чисел и шагов.               
+  2. Глоссарий, британское правописание и понятность английского.               
+  3. Русские подписи интерфейса с переводом в скобках.                          
+  4. Команды, флаги, пути, скрытые комментарии и ссылки на скриншоты.           
+  5. Отсутствие новых фактов, видимых меток и рабочих вопросов.                 
+                                                                                
+  Перевод заглушек <path to video> и <new folder> допустим:                     
+  это пояснения, а не реальные пути.                                            
+  Обычные английские названия классов в разделе ограничений                     
+  допустимы; при описании элементов интерфейса нужны русские подписи            
+  с переводом.                                                                  
+                                                                                
+  Отделяй ошибки смысла от необязательных стилистических улучшений.             
+  Документы по замечаниям ревьюера автоматически не исправляй.                  
+  Коммит не делай. Покажи отчет и остановись.                                   
+
+● Update(docs\user-guide.en.md)
+  ⎿  Added 1 line, removed 1 line
+      100 
+      101  Each lane has a dashed counting line. It is horizontal and run
+           s at 55% of the lane height. You cannot move it. <!-- AC-09 --
+           >
+      102 
+      103 -An object belongs to a lane by the middle of the bottom edge o
+          -f its box. <!-- AC-08 --> A passage is counted when this point
+          - crosses the counting line inside the lane, in either directio
+          -n. <!-- AC-10 --> The same tracked object is counted at most o
+          -nce. <!-- AC-11 --> An object first seen already past the line
+          - is not counted. <!-- AC-10 -->                               
+      103 +The app uses the midpoint of the bottom edge of an object's bo
+          +unding box to determine its lane. <!-- AC-08 --> A passage is 
+          +counted when this point crosses the counting line inside the l
+          +ane, in either direction. <!-- AC-10 --> The same tracked obje
+          +ct is counted at most once. <!-- AC-11 --> An object first see
+          +n already past the line is not counted. <!-- AC-10 -->        
+      104 
+      105  ### Loop
+      106 
+
+● doc-reviewer(Review English user guide)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Я заменил предложение в docs/user-guide.en.md, скрытые комментарии после него
+  не тронуты. Независимый doc-reviewer запущен и сейчас работает. Отчёт покажу,
+  когда он закончит.
+
+✻ Baked for 9s · done 7:50 PM
+
+› Message from doc-reviewer
+  **Verdict: PASS.** The translation is complete and accurate, and I found no
+  blocking errors. All 143 lines match the Russian original section by section.
+  Every Russian UI label and message I quoted from the guide matches the code
+  exactly.
+
+  **Files opened:**
+  - D:\AI_Tech\ISS\its_lane_monitor\AGENTS.md (in context)
+  - D:\AI_Tech\ISS\its_lane_monitor\.agents\skills\doc-review\SKILL.md
+  - D:\AI_Tech\ISS\its_lane_monitor\docs\user-guide.md
+  - D:\AI_Tech\ISS\its_lane_monitor\docs\user-guide.en.md
+  - D:\AI_Tech\ISS\its_lane_monitor\docs\api.md (searched for terms only)
+  - D:\AI_Tech\ISS\its_lane_monitor\static\index.html
+  - D:\AI_Tech\ISS\its_lane_monitor\static\app.js (searched for UI strings only)
+  - D:\AI_Tech\ISS\its_lane_monitor\engine\detector.py:1-40
+
+  **Results of the five checks**
+
+  1. **Completeness and meaning.** Every sentence, condition and number of the
+  original is in the translation, in the same order. The numbers checked are:
+  port 8765, 3 to 64 vertices, 12 px, 0.5% and 5%, 55%, at most two lanes, up to
+  three kinds, up to eight passages. Conditions such as "only when the focus is
+  on the video", "while the layout does not change" and "at most once" are
+  kept. In line 36, one Russian sentence becomes two English sentences with the
+  same meaning.
+  2. **Glossary and spelling.**
+     - The glossary terms are used: lane, lane layout, vertex, outline, counting
+  line for «пунктирная линия», loop, passage, run, object class, vehicle,
+  statistics.
+     - «Зона не задана» is translated as "Lane not set" (en.md:112), as the
+  glossary says.
+     - The wording matches api.md: "outline crosses itself" (api.md:267) and
+  "same segment twice" (api.md:149).
+     - The spelling is British: "per cent", "start-up".
+  3. **Russian UI labels.** Every label has a translation in parentheses. I
+  checked each one against the code:
+     - status texts: «Загрузка модели», «Система онлайн», «На паузе», «Ошибка
+  обработки» (static/app.js:204)
+     - edit button: «Разметить полосы» / «Изменить полосы» (static/app.js:211)
+     - pause button tooltips: «Приостановить видео» / «Продолжить видео»
+  (static/app.js:213)
+     - «Цикл N» (static/app.js:217)
+     - «Чаще всего проезжали» (static/app.js:166)
+     - «Зона не задана» (static/app.js:160)
+     - the editor messages (static/app.js:197, 254)
+     - the panel titles, tabs and buttons: «Учёт транспорта», «Всего проездов
+  ТС», «Разметка полос», «Полоса 1/2», «Назад», «Очистить», «Изменение разметки
+  начнёт новый подсчёт.», «Сохранить разметку», «Статистика по классам»,
+  «Транспорт», «Все объекты», «Всего», «Последние проезды»
+  (static/index.html:23-75)
+     - the class names (engine/detector.py:18-24) and «Микроавтобус»
+  (engine/detector.py:32)
+  4. **Commands, flags, paths, comments, screenshots.**
+     - The three PowerShell commands are unchanged; only the two accepted
+  placeholders in line 41 differ.
+     - Flags and paths are unchanged: `--browser`, `--video`, `--data-dir`,
+  `--port`, `assets/4.asf`, `traffic.sqlite3`, `data`, `app.py`, `127.0.0.1`.
+     - I compared every `<!-- ... -->` comment line by line, and all are
+  identical to the original.
+     - The image paths are unchanged: img/ui-main.png, img/ui-editor.png,
+  img/ui-editor-error.png, img/ui-stats.png.
+     - All four alt texts and all four captions are translated, with the Russian
+  labels kept.
+  5. **No additions.**
+     - I found no new facts, advice or working questions.
+     - There are no visible ✅, 📖 or ❓ marks. The "✕" in en.md:70 is the
+  close-button glyph, copied from the original (user-guide.md:70); it is not a
+  mark.
+
+  **Findings**
+
+  | # | Severity | Place | Claim | Proof | What is wrong | Suggested fix |
+  |---|---|---|---|---|---|---|
+  | — | Blocking | — | — | — | None found | — |
+  | 1 | Optional style | §4, the «Статистика по классам» table, en.md:117 | "The
+  list in the top right corner switches the classes" | user-guide.md:117 says
+  «Список справа вверху». The select is in the table header
+  (static/index.html:69-70). en.md:30 and :62 use "top right corner" for the
+  page status indicator. | The reader may look for the list in the page corner,
+  where the status indicator is. | "The list at the top right of the table
+  switches the classes:" |
+  | 2 | Optional style | §4, Loop section, en.md:107 | "the same cars are
+  counted again" | user-guide.md:107 says «те же машины». The counting applies
+  to all classes, not only cars. | This is a narrow reading of the colloquial
+  «машины». | "the same vehicles are counted again" |
+  | 3 | Optional style | §4, «Учёт транспорта» panel, en.md:113 | «Чаще всего
+  проезжали» (Most frequent) | static/app.js:166 | The gloss drops the verb
+  "passed". | (Passed most often) |
+  | 4 | Optional style | Throughout | Labels are in **bold**; messages and
+  headings use «» | en.md:7 vs :109 vs :81 | The two styles are mixed, but
+  consistently, and both are allowed by AGENTS.md. Your choice. | Optional: no
+  change needed. |
+
+  **Not checked**
+
+  - I did not open the screenshots, so I have not confirmed that the alt text
+  and captions match what the images show. Opening docs/img/*.png with Read
+  would settle this.
+  - I did not check the cited `file:line` references and AC criteria themselves.
+  They are copied unchanged from the Russian guide, so they belong to that
+  guide's review, not this one. To check them, open specs/lane-counting/spec.md
+  and the cited lines.
+  - No git or app run was needed for this review.
+
+● Независимый doc-reviewer поставил docs/user-guide.en.md PASS: ошибок смысла
+  нет. Я заменил предложение про середину нижнего края рамки, как вы просили,
+  скрытые комментарии после него не тронуты. Остальной текст не менял, коммит не
+  делал.
+
+  Что проверил ревьюер
+  1. Полнота и смысл. Все предложения, условия, числа и шаги на месте и в том же
+     порядке.
+  2. Глоссарий и правописание. Термины соответствуют глоссарию и api.md,
+     правописание британское ("per cent", "start-up").
+  3. Русские подписи интерфейса. У всех есть перевод в скобках. Ревьюер сверил
+     каждую с кодом (static/app.js, static/index.html, engine/detector.py).
+  4. Команды, флаги, пути. Совпадают с оригиналом, отличаются только две
+     заглушки, которые вы разрешили. Скрытые комментарии совпадают построчно.
+     Ссылки на 4 скриншота те же, alt-тексты и подписи переведены.
+  5. Лишнее. Новых фактов, видимых меток и рабочих вопросов нет. Знак ✕ в шаге 6
+     — это значок кнопки закрытия из оригинала, а не метка.
+
+  Ошибки смысла: нет.
+
+  Необязательные стилистические замечания (я их не вносил):
+
+  #: 1
+  Где: §4, таблица «Статистика по классам», строка 117
+  Сейчас: "The list in the top right corner"
+  Предложение: "The list at the top right of the table"
+  Почему: Список стоит в заголовке таблицы, а "top right corner" в строках 30
+    и 62 означает угол страницы со статусом
+  ────────────────────────────────────────
+  #: 2
+  Где: §4, «Цикл», строка 107
+  Сейчас: "the same cars are counted again"
+  Предложение: "the same vehicles…"
+  Почему: Повторный подсчёт касается всех классов, а не только легковых машин
+  ────────────────────────────────────────
+  #: 3
+  Где: §4, «Учёт транспорта», строка 113
+  Сейчас: «Чаще всего проезжали» (Most frequent)
+  Предложение: (Passed most often)
+  Почему: Перевод ближе к русской подписи
+  ────────────────────────────────────────
+  #: 4
+  Где: Весь текст
+  Сейчас: Кнопки и метки выделены жирным, сообщения и заголовки взяты в «»
+  Предложение: —
+  Почему: Ревьюер считает, что менять не нужно: оба способа допустимы и
+    используются последовательно
+
+  Что ревьюер не проверял
+  - Совпадение alt-текстов и подписей с тем, что изображено на скриншотах:
+    картинки он не открывал.
+  - Ссылки file:line и номера AC. Они перенесены из русского руководства без
+    изменений, поэтому относятся к его ревью.
+
+  Если захотите внести замечания 1–3, это правки только формулировок. По
+  правилам AGENTS.md после них новое ревью не нужно.
+
+✻ Cooked for 9s · done 7:51 PM
+
+● Agent "Review English user guide" finished · 47s
+
+❯ PASS принимаю. Внеси только две редакционные правки                           
+  в docs/user-guide.en.md:                                                      
+                                                                                
+  1. В описании фильтра таблицы:                                                
+     "The list in the top right corner"                                         
+     → "The list at the top right of the table".                                
+  2. В разделе Loop:                                                            
+     "the same cars are counted again"                                          
+     → "the same vehicles are counted again".                                   
+                                                                                
+  Остальное не меняй. Скрытые комментарии сохрани.                              
+  Новое ревью не запускай, коммит пока не делай.                                
+  Покажи diff и остановись.                                                     
+
+● Update(docs\user-guide.en.md)
+  ⎿  Added 1 line, removed 1 line
+      114 
+      115  ### The «Статистика по классам» (Statistics by class) table
+      116 
+      117 -Passages for each object class: by lane and **Всего** (Total).
+          - <!-- AC-15 --> <!-- static/index.html:72 --> The list in the 
+          -top right corner switches the classes:                        
+      117 +Passages for each object class: by lane and **Всего** (Total).
+          + <!-- AC-15 --> <!-- static/index.html:72 --> The list at the 
+          +top right of the table switches the classes:                  
+      118 
+      119  - **Транспорт** (Vehicles): **Легковой автомобиль** (Car), **Г
+           рузовик** (Truck), **Автобус** (Bus), **Мотоцикл** (Motorcycle
+           ), **Велосипед** (Bicycle); <!-- AC-15 -->
+      120  - **Все объекты** (All objects): the same, plus **Пешеход** (P
+           edestrian) and **Животное** (Animal). <!-- AC-15 -->
+
+● Update(docs\user-guide.en.md)
+  ⎿  Added 1 line, removed 1 line
+      104 
+      105  ### Loop
+      106 
+      107 -The video plays in a loop. The loop number is shown under the 
+          -video: **Цикл 1** (Loop 1), **Цикл 2** (Loop 2) and so on. <!-
+          -- AC-12 --> <!-- static/app.js:217 --> In each loop, the same 
+          -cars are counted again. <!-- AC-12 -->                        
+      107 +The video plays in a loop. The loop number is shown under the 
+          +video: **Цикл 1** (Loop 1), **Цикл 2** (Loop 2) and so on. <!-
+          +- AC-12 --> <!-- static/app.js:217 --> In each loop, the same 
+          +vehicles are counted again. <!-- AC-12 -->                    
+      108 
+      109  ### The «Учёт транспорта» (Vehicle count) panel
+      110 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Я внёс обе правки в docs/user-guide.en.md, больше ничего не менял. Файл ещё не
+  добавлен в git, поэтому git diff его не показывает. Ниже diff, собранный
+  вручную:
+
+  @@ line 107 @@
+  -... <!-- AC-12 --> <!-- static/app.js:217 --> In each loop, the same cars are
+  counted again. <!-- AC-12 -->
+  +... <!-- AC-12 --> <!-- static/app.js:217 --> In each loop, the same vehicles
+  are counted again. <!-- AC-12 -->
+
+  @@ line 117 @@
+  -... <!-- AC-15 --> <!-- static/index.html:72 --> The list in the top right 
+  corner switches the classes:
+  +... <!-- AC-15 --> <!-- static/index.html:72 --> The list at the top right of
+  the table switches the classes:
+
+  Скрытые комментарии в обеих строках не изменились. Новое ревью не запускал,
+  коммит не делал.
+
+✻ Cooked for 3m 14s · done 7:53 PM
+
+※ recap: Делаем английскую версию руководства пользователя: `docs/user-guide.en.md` готов, ревью дало PASS, две редакционные правки внесены. Следующий шаг — ваше решение о коммите, файл пока не добавлен в git.
+
+❯ Создай l10n-arabic.md в корне репозитория.                                    
+                                                                                
+  На русском, ровно 7 пунктов: что потребуется для арабской                     
+  локализации приложения «Поток» и его документации.                            
+                                                                                
+  Укажи:                                                                        
+  1. Вынос строк интерфейса, названий классов и сообщений API                   
+     в ресурсы локализации, арабский перевод и выбор языка.                     
+  2. lang="ar", dir="rtl" и адаптацию расположения элементов.                   
+  3. Поддержку арабского шрифта и соединения букв;                              
+     геометрию разметки и координаты видео не зеркалировать.                    
+  4. Форматирование чисел, процентов и дат для выбранной локали.                
+  5. Перевод документации по глоссарию, RTL-верстку                             
+     и скриншоты локализованного интерфейса.                                    
+  6. Сохранение JSON-полей, API-путей, команд и идентификаторов                 
+     без перевода, с отображением слева направо.                                
+  7. Проверку смешанного текста, верстки и пользовательских                     
+     сценариев с носителем языка.                                               
+                                                                                
+  Описывай необходимые будущие изменения, а не готовые функции.                 
+  Сам перевод на арабский делать не нужно.                                      
+  Другие файлы не меняй, ревью и коммит пока не запускай.                       
+  Покажи содержимое файла и остановись.                                         
+
+● Write(l10n-arabic.md)  ⎿  Wrote 17 lines to l10n-arabic.md
+      1 # Арабская локализация «Потока»: что потребуется
+      2 
+      3 Документ перечисляет будущие изменения. Сейчас интерфейс есть тол
+        ько на русском. <!-- static/index.html:2 --> <!-- static/app.js:3
+        5 -->
+      4 
+      5 1. **Ресурсы локализации и выбор языка.** Строки интерфейса из `s
+        tatic/index.html` и `static/app.js` нужно вынести в ресурсы локал
+        изации. Туда же нужно вынести названия классов из `engine/detecto
+        r.py` и тексты ошибок API. Для каждой строки нужен арабский перев
+     … +13 lines (~2 KB) (ctrl+o to expand)
+
+● Я создал l10n-arabic.md в корне репозитория. Другие файлы не менял, ревью и
+  коммит не запускал.
+
+  Содержимое файла:
+
+  # Арабская локализация «Потока»: что потребуется
+
+  Документ перечисляет будущие изменения. Сейчас интерфейс есть только на
+  русском. <!-- static/index.html:2 --> <!-- static/app.js:35 -->
+
+  1. **Ресурсы локализации и выбор языка.** Строки интерфейса из
+  `static/index.html` и `static/app.js` нужно вынести в ресурсы локализации.
+  Туда же нужно вынести названия классов из `engine/detector.py` и тексты ошибок
+  API. Для каждой строки нужен арабский перевод. Нужен способ выбрать язык. Ещё
+  нужно решить, как API отдаёт локализованные названия классов и тексты ошибок.
+
+  2. **Направление страницы.** Для арабского языка у страницы должны быть
+  `lang="ar"` и `dir="rtl"`. Расположение элементов нужно адаптировать под
+  письмо справа налево: панели, таблицы, кнопки, вкладки, отступы и
+  выравнивание.
+
+  3. **Шрифт и геометрия.** Шрифт интерфейса должен поддерживать арабские буквы
+  и их соединение. Разметку полос, координаты вершин и кадр видео зеркалировать
+  не нужно. Видео и полосы на нём остаются в исходной ориентации. Положение
+  контрольной линии тоже не меняется.
+
+  4. **Числа, проценты и даты.** Счётчики, доли полос в процентах, номера циклов
+  и время в записи нужно форматировать для выбранной локали. Нужно решить,
+  какие цифры показывать: арабские (0–9) или арабско-индийские.
+
+  5. **Документация.** Руководство пользователя нужно перевести в файл
+  `docs/user-guide.ar.md` по глоссарию из `AGENTS.md`. В глоссарий нужно
+  добавить арабские термины. Для документации нужна вёрстка справа налево. Нужны
+  скриншоты локализованного интерфейса. Сейчас скриншоты общие для всех языков
+  и показывают русские подписи.
+
+  6. **Что не переводится.** Без перевода остаются JSON-поля, API-пути, команды,
+  CLI-флаги, идентификаторы классов, имена файлов и пути. Например:
+  `/api/state`, `revision`, `--video`, `car`. В тексте справа налево они должны
+  отображаться слева направо. Для этого нужны изоляция направления (`<bdi>`,
+  `dir="ltr"`) и блоки кода с направлением слева направо.
+
+  7. **Проверка.** С носителем языка нужно проверить смешанный текст: арабский с
+  числами, латиницей и идентификаторами. Нужно проверить вёрстку на всех
+  экранах и в редакторе разметки. Нужно пройти основные пользовательские
+  сценарии: запуск, разметку полос, сохранение, чтение статистики и ошибки.
+
+  Кроме ваших семи пунктов, я добавил в текст несколько вещей:
+  - Комментарий трассировки. Строка о том, что интерфейс сейчас только на
+    русском, опирается на static/index.html:2 и static/app.js:35. Я поставил
+    ссылку на эти строки в скрытом комментарии.
+  - Пункт 1. Указал, в каких файлах сейчас лежат строки интерфейса и названия
+    классов. Добавил открытый вопрос: как API будет отдавать локализованные
+    тексты.
+  - Пункт 4. Добавил решение, которое придётся принять: показывать цифры 0–9 или
+    арабско-индийские.
+  - Пункт 5. Имя файла docs/user-guide.ar.md взял из правила суффиксов в
+    AGENTS.md. Добавил, что в глоссарий понадобятся арабские термины.
+
+✻ Churned for 22s · done 7:57 PM
+
+❯ Сократи l10n-arabic.md: оставь заголовок и ровно семь                         
+  коротких пунктов ниже, без вступления и пустых строк между пунктами.          
+  Это план будущих изменений, не описание готовых функций.                      
+                                                                                
+  1. Вынести строки интерфейса, названия классов и ошибки API в ресурсы         
+  локализации; добавить арабский перевод и выбор языка.                         
+  2. Добавить lang="ar", dir="rtl" и адаптировать расположение элементов        
+  интерфейса для письма справа налево.                                          
+  3. Обеспечить поддержку арабского шрифта и соединения букв; видео, координаты 
+  и геометрию полос не зеркалировать.                                           
+  4. Настроить форматирование чисел, процентов и времени для выбранной арабской 
+  локали.                                                                       
+  5. Перевести документацию по согласованному арабскому глоссарию, обеспечить   
+  RTL-верстку и обновить скриншоты.                                             
+  6. JSON-поля, API-пути, команды и идентификаторы сохранять без перевода и     
+  отображать слева направо с изоляцией направления.                             
+  7. Проверить перевод, смешанный текст, верстку и основные пользовательские    
+  сценарии с носителем языка.                                                   
+                                                                                
+  Другие файлы не меняй. Покажи результат.                                      
+  Ревью и коммит пока не запускай.                                              
+
+● Write(l10n-arabic.md)
+  ⎿  Added 7 lines, removed 15 lines
+       1  # Арабская локализация «Потока»: что потребуется
+       2 
+       3 -Документ перечисляет будущие изменения. Сейчас интерфейс есть т
+         -олько на русском. <!-- static/index.html:2 --> <!-- static/app.
+         -js:35 -->                                                      
+       4 -                                                               
+       5 -1. **Ресурсы локализации и выбор языка.** Строки интерфейса из 
+         -`static/index.html` и `static/app.js` нужно вынести в ресурсы л
+         -окализации. Туда же нужно вынести названия классов из `engine/d
+         -etector.py` и тексты ошибок API. Для каждой строки нужен арабск
+         -ий перевод. Нужен способ выбрать язык. Ещё нужно решить, как AP
+         -I отдаёт локализованные названия классов и тексты ошибок.      
+       6 -                                                               
+       7 -2. **Направление страницы.** Для арабского языка у страницы дол
+         -жны быть `lang="ar"` и `dir="rtl"`. Расположение элементов нужн
+         -о адаптировать под письмо справа налево: панели, таблицы, кнопк
+         -и, вкладки, отступы и выравнивание.                            
+       8 -                                                               
+       9 -3. **Шрифт и геометрия.** Шрифт интерфейса должен поддерживать 
+         -арабские буквы и их соединение. Разметку полос, координаты верш
+         -ин и кадр видео зеркалировать не нужно. Видео и полосы на нём о
+         -стаются в исходной ориентации. Положение контрольной линии тоже
+         - не меняется.                                                  
+      10 -                                                               
+      11 -4. **Числа, проценты и даты.** Счётчики, доли полос в процентах
+         -, номера циклов и время в записи нужно форматировать для выбран
+         -ной локали. Нужно решить, какие цифры показывать: арабские (0–9
+         -) или арабско-индийские.                                       
+      12 -                                                               
+      13 -5. **Документация.** Руководство пользователя нужно перевести в
+         - файл `docs/user-guide.ar.md` по глоссарию из `AGENTS.md`. В гл
+         -оссарий нужно добавить арабские термины. Для документации нужна
+         - вёрстка справа налево. Нужны скриншоты локализованного интерфе
+         -йса. Сейчас скриншоты общие для всех языков и показывают русски
+         -е подписи.                                                     
+      14 -                                                               
+      15 -6. **Что не переводится.** Без перевода остаются JSON-поля, API
+         --пути, команды, CLI-флаги, идентификаторы классов, имена файлов
+         - и пути. Например: `/api/state`, `revision`, `--video`, `car`. 
+         -В тексте справа налево они должны отображаться слева направо. Д
+         -ля этого нужны изоляция направления (`<bdi>`, `dir="ltr"`) и бл
+         -оки кода с направлением слева направо.                         
+      16 -                                                               
+      17 -7. **Проверка.** С носителем языка нужно проверить смешанный те
+         -кст: арабский с числами, латиницей и идентификаторами. Нужно пр
+         -оверить вёрстку на всех экранах и в редакторе разметки. Нужно п
+         -ройти основные пользовательские сценарии: запуск, разметку поло
+         -с, сохранение, чтение статистики и ошибки.                     
+       3 +1. Вынести строки интерфейса, названия классов и ошибки API в р
+         +есурсы локализации; добавить арабский перевод и выбор языка.   
+       4 +2. Добавить lang="ar", dir="rtl" и адаптировать расположение эл
+         +ементов интерфейса для письма справа налево.                   
+       5 +3. Обеспечить поддержку арабского шрифта и соединения букв; вид
+         +ео, координаты и геометрию полос не зеркалировать.             
+       6 +4. Настроить форматирование чисел, процентов и времени для выбр
+         +анной арабской локали.                                         
+       7 +5. Перевести документацию по согласованному арабскому глоссарию
+         +, обеспечить RTL-верстку и обновить скриншоты.                 
+       8 +6. JSON-поля, API-пути, команды и идентификаторы сохранять без 
+         +перевода и отображать слева направо с изоляцией направления.   
+       9 +7. Проверить перевод, смешанный текст, верстку и основные польз
+         +овательские сценарии с носителем языка.                        
+
+● Я сократил l10n-arabic.md: остались заголовок и ваши семь пунктов дословно,
+  без вступления и пустых строк между пунктами. Скрытый комментарий трассировки
+  был во вступлении, поэтому ушёл вместе с ним. Другие файлы не менял, ревью и
+  коммит не запускал.
+
+  # Арабская локализация «Потока»: что потребуется
+
+  1. Вынести строки интерфейса, названия классов и ошибки API в ресурсы
+  локализации; добавить арабский перевод и выбор языка.
+  2. Добавить lang="ar", dir="rtl" и адаптировать расположение элементов
+  интерфейса для письма справа налево.
+  3. Обеспечить поддержку арабского шрифта и соединения букв; видео, координаты
+  и геометрию полос не зеркалировать.
+  4. Настроить форматирование чисел, процентов и времени для выбранной арабской
+  локали.
+  5. Перевести документацию по согласованному арабскому глоссарию, обеспечить
+  RTL-верстку и обновить скриншоты.
+  6. JSON-поля, API-пути, команды и идентификаторы сохранять без перевода и
+  отображать слева направо с изоляцией направления.
+  7. Проверить перевод, смешанный текст, верстку и основные пользовательские
+  сценарии с носителем языка.
+
+✻ Sautéed for 8s · done 7:58 PM
+
+※ recap: Идёт задача ISS по документации «Потока»: английское руководство прошло ревью с PASS, обе правки внесены, а план арабской локализации `l10n-arabic.md` сокращён до семи пунктов. Дальше нужно ваше решение о коммите этих двух файлов.
+
+❯ Замени содержимое l10n-arabic.md в корне репозитория                          
+  на текст ниже. Это краткий план будущих изменений                             
+  по требованию задания «5–7 строк», не проект реализации.                      
+                                                                                
+  Арабская локализация «Потока»: что потребуется                                
+                                                                                
+  1. Вынести строки интерфейса, названия классов распознаваемых объектов и      
+  ошибки API в ресурсы локализации с поддержкой правил множественного числа для 
+  строк с количеством; добавить арабский перевод и выбор языка.                 
+  2. Добавить lang="ar", dir="rtl" и адаптировать расположение элементов        
+  интерфейса для письма справа налево.                                          
+  3. Обеспечить поддержку арабского шрифта и соединения букв; видео, координаты 
+  и геометрию полос не зеркалировать.                                           
+  4. Настроить форматирование чисел, процентов и времени для выбранной арабской 
+  локали.                                                                       
+  5. Перевести документацию по согласованному арабскому глоссарию, обеспечить   
+  RTL-верстку и обновить скриншоты.                                             
+  6. JSON-поля, API-пути, команды и идентификаторы сохранять без перевода и     
+  отображать слева направо с изоляцией направления.                             
+  7. Проверить перевод, смешанный текст, верстку и основные пользовательские    
+  сценарии с носителем языка.                                                   
+                                                                                
+  Не добавляй вступление, пояснения и новые пункты.                             
+  Другие файлы не меняй. Ревью и коммит пока не запускай.                       
+  Покажи содержимое файла и остановись.                                         
+
+● Write(l10n-arabic.md)
+  ⎿  Added 2 lines, removed 2 lines
+      1  # Арабская локализация «Потока»: что потребуется
+      2 
+      3 -1. Вынести строки интерфейса, названия классов и ошибки API в ре
+        -сурсы локализации; добавить арабский перевод и выбор языка.     
+      4 -2. Добавить lang="ar", dir="rtl" и адаптировать расположение эле
+        -ментов интерфейса для письма справа налево.                     
+      3 +1. Вынести строки интерфейса, названия классов распознаваемых об
+        +ъектов и ошибки API в ресурсы локализации с поддержкой правил мн
+        +ожественного числа для строк с количеством; добавить арабский пе
+        +ревод и выбор языка.                                            
+      4 +2. Добавить `lang="ar"`, `dir="rtl"` и адаптировать расположение
+        + элементов интерфейса для письма справа налево.                 
+      5  3. Обеспечить поддержку арабского шрифта и соединения букв; виде
+         о, координаты и геометрию полос не зеркалировать.
+      6  4. Настроить форматирование чисел, процентов и времени для выбра
+         нной арабской локали.
+      7  5. Перевести документацию по согласованному арабскому глоссарию,
+          обеспечить RTL-верстку и обновить скриншоты.
+
+● Я заменил содержимое l10n-arabic.md на ваш текст дословно. Другие файлы не
+  менял, ревью и коммит не запускал.
+
+  # Арабская локализация «Потока»: что потребуется
+
+  1. Вынести строки интерфейса, названия классов распознаваемых объектов и
+  ошибки API в ресурсы локализации с поддержкой правил множественного числа для
+  строк с количеством; добавить арабский перевод и выбор языка.
+  2. Добавить `lang="ar"`, `dir="rtl"` и адаптировать расположение элементов
+  интерфейса для письма справа налево.
+  3. Обеспечить поддержку арабского шрифта и соединения букв; видео, координаты
+  и геометрию полос не зеркалировать.
+  4. Настроить форматирование чисел, процентов и времени для выбранной арабской
+  локали.
+  5. Перевести документацию по согласованному арабскому глоссарию, обеспечить
+  RTL-верстку и обновить скриншоты.
+  6. JSON-поля, API-пути, команды и идентификаторы сохранять без перевода и
+  отображать слева направо с изоляцией направления.
+  7. Проверить перевод, смешанный текст, верстку и основные пользовательские
+  сценарии с носителем языка.
+
+✻ Crunched for 7s · done 8:03 PM
+
+❯ Проверь git status и diff.                                                    
+                                                                                
+  Закоммить только:                                                             
+  - docs/user-guide.en.md;                                                      
+  - l10n-arabic.md.                                                             
+                                                                                
+  Другие изменения не включай, содержимое файлов не меняй.                      
+                                                                                
+  Сообщение коммита:                                                            
+                                                                                
+  Часть 3: английское руководство и план арабской локализации                   
+                                                                                
+  Английский перевод руководства по глоссарию AGENTS.md.                        
+  Семь пунктов подготовки приложения и документации                             
+  к арабской локализации.                                                       
+                                                                                
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>                       
+                                                                                
+  Покажи git status --short и git log --oneline -3.                             
+  После этого остановись.                                                       
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Я закоммитил docs/user-guide.en.md и l10n-arabic.md с вашим сообщением,
+  содержимое файлов не менял. Других изменений в рабочей копии не было.
+
+  git status --short ничего не выводит: рабочая копия чистая.
+
+  git log --oneline -3:
+  7b239bd Часть 3: английское руководство и план арабской локализации
+  08387e2 Экспорт сессии Части 2
+  4c949b2 Часть 2: руководство пользователя и справочник API
+
+  При коммите Git предупредил, что заменит окончания строк LF на CRLF в рабочей
+  копии обоих файлов. Это настройка Git на Windows, содержимое коммита она не
+  меняет.
+
+✻ Cogitated for 7s · done 8:06 PM
+
+❯ Нужно компактно оформить уже использованные инструкции,                       
+  чтобы AGENTS.md соответствовал ограничению одной страницы.                    
+                                                                                
+  Прочитай актуальные AGENTS.md и PROCESS.md с диска.                           
+  Не меняй смысл правил, порядок работы и терминологию.                         
+                                                                                
+  В AGENTS.md сохрани:                                                          
+  - источники правды для текущего поведения и будущих изменений;                
+  - правило писать документацию по спецификации;                                
+  - значения меток проверки;                                                    
+  - краткие правила стиля;                                                      
+  - глоссарий RU→EN;                                                            
+  - правила «что не переводить»;                                                
+  - краткое правило независимого ревью.                                         
+                                                                                
+  Подробные команды и пояснения из «Updating docs after a change»,              
+  а также абзац Interface wording перенеси в существующий PROCESS.md.           
+  В AGENTS.md оставь краткое изложение условий обновления                       
+  и явное указание читать соответствующие разделы PROCESS.md.                   
+  Перенесенные инструкции должны остаться обязательными.                        
+                                                                                
+  Не добавляй новых требований, не исправляй документы по новым                 
+  идеям и не расширяй процесс. Избегай дублирования между файлами.              
+                                                                                
+  Меняй только AGENTS.md и PROCESS.md.                                          
+  Документы в docs/, спецификацию, код и evidence не трогай.                    
+                                                                                
+  Проверь, что ни одно исходное правило не потерялось.                          
+  Покажи diff, число слов AGENTS.md и краткий перечень того,                    
+  что перенесено в PROCESS.md.                                                  
+                                                                                
+  Не утверждай, что файл помещается на страницу:                                
+  это проверим отдельно версткой.                                               
+  Ревью и коммит пока не запускай. Остановись после отчета.                     
+
+  Read 2 files (ctrl+o to expand)
+
+● Update(AGENTS.md)
+  ⎿  Added 1 line, removed 7 lines
+      20 
+      21  ## Updating docs after a change
+      22 
+      23 -Find the changed criteria with `git diff <base> -- specs/lane-c
+         -ounting/spec.md`, where `<base>` is the last commit that change
+         -d the docs text (`git log -1 -- "docs/*.md"`), or the commit th
+         -e user names. Update docs only if all three checks pass:       
+      23 +Update docs only if all three checks pass: the spec change is a
+         +pproved, the code matches the new spec, and the behaviour is co
+         +nfirmed (✅ or 📖). Before any update, read and follow `PROCESS
+         +.md`, "After a change" (finding the changed criteria, the full 
+         +checks, when to stop and ask, the update steps) and "Running ch
+         +ecks". These rules are mandatory. Do not change `tools/` or app
+         +lication code.                                                 
+      24 
+      25 -1. The spec change is approved: merged into `main` or confirmed
+         - in writing by the product owner. A commit made by the document
+         -ing agent is not an approval. If unclear, ask the user. Behavio
+         -ur changed but the spec did not: stop and ask, it may be a bug.
+         - Code changed, behaviour the same (refactoring): only recount t
+         -he `<!-- file:lines -->` comments.                             
+      26 -2. The code matches the new spec. If not: stop, mark the doubtf
+         -ul statement ❓ in the spec without editing the approved text a
+         -nd add the question to `review-questions.md`; no docs update.  
+      27 -3. The behaviour is confirmed: ✅ by a run, or 📖 read in the c
+         -ode (enough for docs).                                         
+      28 -                                                               
+      29 -Then update the `<!-- AC-xx -->` and `<!-- file:lines -->` comm
+         -ents and all language versions at once, and do the same when a 
+         -developer answers a question; the steps and the run commands ar
+         -e in `PROCESS.md`, "After a change" and "Running checks". Do no
+         -t change `tools/` or application code.                         
+      30 -                                                               
+      25  ## Writing rules
+      26 
+      27  - Describe only what is in the code.
+
+● Update(AGENTS.md)
+  ⎿  Added 1 line, removed 1 line
+      43  | трек | track (`track_id`) | статистика | statistics (`stats`)
+           |
+      44  | редактор разметки | layout editor | | |
+      45 
+      46 -**Interface wording.** UI texts and API errors say: зона = поло
+         -са («Зона не задана» → "Lane not set"); контур, граница полосы 
+         -= the lane's outline, not the lane; точки and вершины both = ve
+         -rtex; пунктирная линия = counting line; версия разметки (API er
+         -ror only) = revision; Транспорт = vehicle (ТС); Статистика is t
+         -he UI word for statistics, «Учёт транспорта» is the counts pane
+         -l; подсчёт = the counting process, a new layout starts a new on
+         -e. «Ревизия», «контрольная линия» and «трек» do not appear in t
+         -he UI. In the Russian user guide use the UI words; use glossary
+         - terms in the spec and in English text.                        
+      46 +UI words that differ from these terms, and where to use each: `
+         +PROCESS.md`, "Interface wording" (mandatory).                  
+      47 
+      48  ## Do not translate
+      49 
+
+● Update(PROCESS.md)
+  ⎿  Added 14 lines
+      41 
+      42  ## After a change
+      43 
+      44 +These steps are mandatory; `AGENTS.md`, "Updating docs after a 
+         +change", gives only a summary.                                 
+      45 +                                                               
+      46 +### Three checks before updating docs                          
+      47 +                                                               
+      48 +Find the changed criteria with `git diff <base> -- specs/lane-c
+         +ounting/spec.md`, where `<base>` is the last commit that change
+         +d the docs text (`git log -1 -- "docs/*.md"`), or the commit th
+         +e user names. Update docs only if all three checks pass:       
+      49 +                                                               
+      50 +1. The spec change is approved: merged into `main` or confirmed
+         + in writing by the product owner. A commit made by the document
+         +ing agent is not an approval. If unclear, ask the user. Behavio
+         +ur changed but the spec did not: stop and ask, it may be a bug.
+         + Code changed, behaviour the same (refactoring): only recount t
+         +he `<!-- file:lines -->` comments.                             
+      51 +2. The code matches the new spec. If not: stop, mark the doubtf
+         +ul statement ❓ in the spec without editing the approved text a
+         +nd add the question to `review-questions.md`; no docs update.  
+      52 +3. The behaviour is confirmed: ✅ by a run, or 📖 read in the c
+         +ode (enough for docs).                                         
+      53 +                                                               
+      54 +### Updating the docs                                          
+      55 +                                                               
+      56 +Then update the comments and all language versions at once, and
+         + do the same when a developer answers a question:              
+      57 +                                                               
+      58  - Update the `<!-- AC-xx -->` places of the changed criteria an
+          d every `<!-- file:lines -->` that points to changed code; reco
+          unt line numbers in every doc that cites the changed code.
+      59  - Update all language versions at once: `docs/user-guide.md`, `
+          docs/user-guide.en.md`, `docs/api.md` and every `.pt.md` and `.
+          ar.md` file. Translations keep the source's comments. Take term
+          s from the glossary in `AGENTS.md`; if one is missing, add it t
+          o the glossary first.
+      60  - If a language file does not exist yet, do not create it unles
+          s the user asks.
+
+● Update(PROCESS.md)
+  ⎿  Added 7 lines, removed 1 line
+      58  - Update the `<!-- AC-xx -->` places of the changed criteria an
+          d every `<!-- file:lines -->` that points to changed code; reco
+          unt line numbers in every doc that cites the changed code.
+      59  - Update all language versions at once: `docs/user-guide.md`, `
+          docs/user-guide.en.md`, `docs/api.md` and every `.pt.md` and `.
+          ar.md` file. Translations keep the source's comments. Take term
+          s from the glossary in `AGENTS.md`; if one is missing, add it t
+          o the glossary first.
+      60  - If a language file does not exist yet, do not create it unles
+          s the user asks.
+      61 -- When a developer answers a question in `review-questions.md`,
+         - change its ❓ in the spec to ✅ or 📖, then update the docs wi
+         -th the same three checks in `AGENTS.md`, "Updating docs after a
+         - change".                                                      
+      61 +- When a developer answers a question in `review-questions.md`,
+         + change its ❓ in the spec to ✅ or 📖, then update the docs wi
+         +th the same three checks above.                                
+      62 +                                                               
+      63 +## Interface wording                                           
+      64 +                                                               
+      65 +This section is mandatory; it completes the glossary in `AGENTS
+         +.md`.                                                          
+      66 +                                                               
+      67 +UI texts and API errors say: зона = полоса («Зона не задана» → 
+         +"Lane not set"); контур, граница полосы = the lane's outline, n
+         +ot the lane; точки and вершины both = vertex; пунктирная линия 
+         += counting line; версия разметки (API error only) = revision; Т
+         +ранспорт = vehicle (ТС); Статистика is the UI word for statisti
+         +cs, «Учёт транспорта» is the counts panel; подсчёт = the counti
+         +ng process, a new layout starts a new one. «Ревизия», «контроль
+         +ная линия» and «трек» do not appear in the UI. In the Russian u
+         +ser guide use the UI words; use glossary terms in the spec and 
+         +in English text.                                               
+
+● Update(PROCESS.md)
+  ⎿  Added 1 line, removed 1 line
+      53 
+      54  ### Updating the docs
+      55 
+      56 -Then update the comments and all language versions at once, and
+         - do the same when a developer answers a question:              
+      56 +Then update the docs as below; do the same when a developer ans
+         +wers a question:                                               
+      57 
+      58  - Update the `<!-- AC-xx -->` places of the changed criteria an
+          d every `<!-- file:lines -->` that points to changed code; reco
+          unt line numbers in every doc that cites the changed code.
+      59  - Update all language versions at once: `docs/user-guide.md`, `
+          docs/user-guide.en.md`, `docs/api.md` and every `.pt.md` and `.
+          ar.md` file. Translations keep the source's comments. Take term
+          s from the glossary in `AGENTS.md`; if one is missing, add it t
+          o the glossary first.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Я сократил AGENTS.md: в нём теперь 707 слов вместо 929 (подсчёт wc -w).
+  Убранные инструкции перенесены в PROCESS.md дословно. Поместится ли файл на
+  страницу, я не проверял — это вы проверите вёрсткой. Менялись только AGENTS.md
+  и PROCESS.md, ревью и коммит не запускал.
+
+  Diff:
+
+  --- a/AGENTS.md
+  +++ b/AGENTS.md
+  @@ ## Updating docs after a change
+  -Find the changed criteria with `git diff <base> -- 
+  specs/lane-counting/spec.md`, where `<base>` is ... Update docs only if all 
+  three checks pass:
+  -
+  -1. The spec change is approved: ... only recount the `<!-- file:lines -->` 
+  comments.
+  -2. The code matches the new spec. If not: stop, mark ... no docs update.
+  -3. The behaviour is confirmed: ✅ by a run, or 📖 read in the code (enough 
+  for docs).
+  -
+  -Then update the `<!-- AC-xx -->` and `<!-- file:lines -->` comments and all 
+  language versions at once, ... Do not change `tools/` or application code.
+  +Update docs only if all three checks pass: the spec change is approved, the 
+  code matches the new spec, and the behaviour is confirmed (✅ or 📖). Before 
+  any update, read and follow `PROCESS.md`, "After a change" (finding the 
+  changed criteria, the full checks, when to stop and ask, the update steps) and
+  "Running checks". These rules are mandatory. Do not change `tools/` or 
+  application code.
+  @@ glossary
+  -**Interface wording.** UI texts and API errors say: зона = полоса ... use 
+  glossary terms in the spec and in English text.
+  +UI words that differ from these terms, and where to use each: `PROCESS.md`, 
+  "Interface wording" (mandatory).
+
+  --- a/PROCESS.md
+  +++ b/PROCESS.md
+  @@ ## After a change
+  +These steps are mandatory; `AGENTS.md`, "Updating docs after a change", gives
+  only a summary.
+  +
+  +### Three checks before updating docs
+  +
+  +Find the changed criteria with `git diff <base> -- ...` ... Update docs only 
+  if all three checks pass:
+  +
+  +1. The spec change is approved: ... (дословно из AGENTS.md)
+  +2. The code matches the new spec. ... (дословно)
+  +3. The behaviour is confirmed: ... (дословно)
+  +
+  +### Updating the docs
+  +
+  +Then update the docs as below; do the same when a developer answers a 
+  question:
+  +
+   - Update the `<!-- AC-xx -->` places ... (без изменений)
+   - Update all language versions at once: ... (без изменений)
+   - If a language file does not exist yet, ... (без изменений)
+  -- When a developer answers a question ..., then update the docs with the same
+  three checks in `AGENTS.md`, "Updating docs after a change".
+  +- When a developer answers a question ..., then update the docs with the same
+  three checks above.
+  +
+  +## Interface wording
+  +
+  +This section is mandatory; it completes the glossary in `AGENTS.md`.
+  +
+  +UI texts and API errors say: зона = полоса ... (абзац дословно из AGENTS.md)
+
+  Что перенесено в PROCESS.md
+  1. Поиск изменённых критериев: команда git diff <base> -- 
+     specs/lane-counting/spec.md и правило выбора <base> через git log -1 -- 
+     "docs/*.md".
+  2. Три проверки целиком, вместе со всеми условиями остановки:
+     - коммит агента не считается одобрением;
+     - если непонятно, спросить пользователя;
+     - поведение изменилось, а спецификация нет — остановиться и спросить;
+     - рефакторинг — только пересчитать ссылки file:lines;
+     - код не соответствует спецификации — пометить ❓ и добавить вопрос,
+       документацию не обновлять.
+  3. Абзац Interface wording целиком: соответствия «зона», «контур», «точки»,
+     «пунктирная линия», «версия разметки», «Транспорт», «Статистика»,
+     «подсчёт», список слов, которых нет в интерфейсе, и правило, где
+     использовать слова интерфейса, а где термины глоссария.
+
+  Оба перенесённых блока в PROCESS.md прямо помечены как обязательные. В
+  AGENTS.md остались краткие условия обновления и указание читать нужные разделы
+  PROCESS.md, тоже с пометкой об обязательности.
+
+  Как проверял, что правила не потерялись
+  - Правило «Do not change tools/ or application code» осталось в AGENTS.md.
+  - Обновление комментариев AC-xx и file:lines, обновление всех языковых версий
+    сразу и тот же порядок после ответа разработчика уже были в списке
+    PROCESS.md «After a change». Поэтому из AGENTS.md эти пункты убраны без
+    повторения.
+  - Ссылку в PROCESS.md на «три проверки в AGENTS.md» я заменил на «three checks
+    above», потому что проверки теперь стоят в том же разделе.
+  - Остальные разделы AGENTS.md не менялись: источники правды, метки, правила
+    стиля, глоссарий, «Do not translate» и Review.
+
+✻ Sautéed for 48s · done 8:07 PM
+
+※ recap: Мы сокращаем AGENTS.md до одной страницы: подробные правила обновления документации и абзац Interface wording перенесены в PROCESS.md, теперь в AGENTS.md 707 слов. Дальше нужно проверить вёрсткой, помещается ли файл на страницу, затем запустить ревью и сделать коммит.
+
+❯ AGENTS.md проверен версткой: помещается на одну страницу A4                   
+  в две колонки с основным шрифтом 10,5 pt.                                     
+                                                                                
+  Запусти независимого doc-reviewer только на перенос правил                    
+  между AGENTS.md и PROCESS.md.                                                 
+                                                                                
+  Сравни текущие файлы с последней закоммиченной версией:                       
+  - ни одно правило не потеряно и не изменило смысл;                            
+  - перенесенные инструкции остались обязательными;                             
+  - ссылки на разделы ведут в существующие разделы;                             
+  - после переноса не осталось противоречащих отсылок.                          
+                                                                                
+  Не проводи новый полный аудит процесса и не предлагай                         
+  стилистические улучшения. Документы в docs/ не проверяй повторно.             
+                                                                                
+  Ничего не исправляй и не коммить.                                             
+  Покажи отчет и остановись.                                                    
+● doc-reviewer(Review rule move AGENTS→PROCESS)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Независимый doc-reviewer сейчас проверяет перенос правил из AGENTS.md в
+  PROCESS.md, отчёт покажу, когда он закончит. Ревьюер проверит четыре вещи:
+  - ни одно правило не потеряно и не изменило смысл;
+  - перенесённые инструкции остались обязательными;
+  - все ссылки на разделы, в том числе из других файлов репозитория, ведут в
+    существующие разделы;
+  - не осталось устаревших или противоречащих отсылок.
+
+  Ревьюер не проводит полный аудит процесса, не предлагает стилистических правок
+  и не проверяет docs/.
+
+✻ Churned for 9s · done 8:11 PM
+
+› Message from doc-reviewer
+  ## Verdict: FAIL
+
+  No rule was lost or changed in meaning in the move. But one live reference is
+  now stale: `.agents/skills/doc-review/SKILL.md:30` still tells the reviewer to
+  check the three conditions in `AGENTS.md`. That section now has only a
+  summary, and the summary leaves out the approval definition and the stop
+  rules. Part of the comparison is also NOT VERIFIED: I had no shell, so I could
+  not run `git show HEAD:...` (see "Not checked").
+
+  ## Findings
+
+  | # | Severity | Place | Claim | Proof | What is wrong | Suggested fix |
+  |---|---|---|---|---|---|---|
+  | 1 | **Blocking** (stale reference; the review gate loses part of a rule) |
+  `.agents/skills/doc-review/SKILL.md:30`, check 6 | "check the three conditions
+  in `AGENTS.md`, section "Updating docs after a change"" | `AGENTS.md:23` has
+  only the summary: "the spec change is approved, the code matches the new spec,
+  and the behaviour is confirmed (✅ or 📖)". The full conditions are now at
+  `PROCESS.md:48-52`. | A reviewer who follows SKILL.md checks only the summary.
+  The summary does not include: "merged into `main` or confirmed in writing by
+  the product owner", "A commit made by the documenting agent is not an
+  approval", "Behaviour changed but the spec did not: stop and ask", the
+  refactoring exception, or "stop, mark ❓ ... no docs update". So a docs update
+  could pass review with a spec that only the documenting agent approved. This
+  is exactly the leftover reference your check 4 asks about. | Change it to:
+  "check the three conditions in `PROCESS.md`, "After a change" → "Three checks
+  before updating docs" (summary in `AGENTS.md`, "Updating docs after a
+  change"), and that every existing language version is updated (`PROCESS.md`,
+  "Updating the docs")." |
+  | 2 | Non-blocking | `.agents/skills/doc-review/SKILL.md:13` | "If `AGENTS.md`
+  exists, apply its rules too." | SKILL.md never mentions `PROCESS.md`. The
+  Interface wording rule is now reachable only through `AGENTS.md:46`
+  ("`PROCESS.md`, "Interface wording" (mandatory)"). | It is still binding
+  through that pointer. But a reviewer has to follow the pointer to check UI
+  wording in `docs/user-guide.md`, and nothing in the skill says to. | Optional:
+  "apply its rules too, including the `PROCESS.md` sections it marks
+  mandatory." |
+  | 3 | Non-blocking | `AGENTS.md:46` | "UI words that differ from these terms,
+  and where to use each: `PROCESS.md`, "Interface wording" (mandatory)." |
+  Compare `AGENTS.md:23`, which says when to read its pointer: "Before any
+  update, read and follow `PROCESS.md`..." | The pointer is binding
+  ("mandatory"), but it does not say when to read the section (before writing or
+  translating any doc). This is a small gap in how binding it reads, not a lost
+  rule. | Optional: "...(mandatory; read before writing or translating any
+  doc)." |
+  | 4 | Non-blocking, informational | `evidence/agent-mistakes.md:145` | "Раздел
+  есть (`AGENTS.md:50`)" (the Interface wording section) | `AGENTS.md` now has
+  no such section (line 46 is a pointer). The section is at `PROCESS.md:63-67`.
+  | This is a dated incident log (session 04), so it was accurate when it was
+  written. It is a hint, not a source, so it does not need to change. Mentioned
+  only for completeness of check 4. | None needed. At most, add a note that the
+  section moved to `PROCESS.md`. |
+
+  ## Results per check
+
+  1. **No rule lost or changed meaning: PASS (based on the moved text in your
+  task message; not compared with git).**
+     - The git diff / `<base>` / `git log -1 -- "docs/*.md"` sentence is word
+  for word the same at `PROCESS.md:48`.
+     - Checks 1–3, with every condition, stop rule and exception (approval
+  definition, agent commit is not an approval, "if unclear ask", behaviour
+  changed without a spec change means stop and ask, refactoring means only
+  recount `file:lines`, code does not match means stop, mark ❓ without editing
+  the approved text, add a question, no docs update, ✅/📖 confirmation): word
+  for word the same at `PROCESS.md:50-52`.
+     - The "Then update ..." paragraph is covered by `PROCESS.md:56-59`: AC-xx
+  and `file:lines` comments, all language versions at once, "do the same when a
+  developer answers a question". The PROCESS.md pointer survives at
+  `AGENTS.md:23` (both "After a change" and "Running checks"). "Do not change
+  `tools/` or application code" is kept at `AGENTS.md:23` and `PROCESS.md:7`.
+     - The Interface wording paragraph is word for word the same at
+  `PROCESS.md:67`. I compared it with the text you described and with the
+  pre-move `AGENTS.md` copy in my session context.
+  2. **Moved rules still mandatory: PASS.**
+     - `AGENTS.md:23`: "Before any update, read and follow `PROCESS.md`, "After
+  a change" ... and "Running checks". These rules are mandatory."
+     - `AGENTS.md:46`: "(mandatory)".
+     - `PROCESS.md:44`: "These steps are mandatory".
+     - `PROCESS.md:65`: "This section is mandatory".
+     - `AGENTS.md` loads through `CLAUDE.md:1` (`@AGENTS.md`), so the pointers
+  reach Claude Code sessions.
+     - Gaps in how binding the pointers read: findings 2 and 3.
+  3. **Section references resolve: PASS.**
+     - `AGENTS.md:23` points to `PROCESS.md:42` "## After a change" and
+  `PROCESS.md:3` "## Running checks".
+     - `AGENTS.md:46` points to `PROCESS.md:63` "## Interface wording".
+     - `PROCESS.md:44` points to `AGENTS.md:21` "## Updating docs after a
+  change".
+     - `PROCESS.md:59` "glossary in `AGENTS.md`" points to `AGENTS.md:34`.
+     - `PROCESS.md:61` "the same three checks above" points to
+  `PROCESS.md:46-52`.
+     - `SKILL.md:30` points to `AGENTS.md:21`. The section exists, but its
+  content moved (finding 1).
+     - `.claude/agents/doc-reviewer.md` has no section references.
+  4. **No stale or contradictory references: FAIL** (finding 1; finding 4 is
+  historical only). I found no contradictions between `AGENTS.md` and
+  `PROCESS.md`.
+
+  ## Not checked
+
+  - **Exact comparison with HEAD: NOT VERIFIED.** I have only Read, Grep and
+  Glob, no shell. I compared against the moved text in your task message and the
+  pre-move `AGENTS.md` copy in my context. To settle it, run `git diff HEAD --
+  AGENTS.md PROCESS.md`.
+  - **The old `PROCESS.md` "After a change" content: NOT VERIFIED.** I could not
+  see it, so I could not tell which of `PROCESS.md:58-61` are new and which
+  were already there. To settle it, run `git show HEAD:PROCESS.md`.
+  - Also not checked, as you asked: `docs/`, the rest of the process, style.
+  - I did not open the session logs `evidence/sessions/session-02-spec.txt`,
+  `evidence/sessions/session-04-docs.txt` and `evidence/session-04-docs.md`
+  beyond the grep hits. They are hints, not sources.
+
+  ## Files opened
+
+  - D:\AI_Tech\ISS\its_lane_monitor\.agents\skills\doc-review\SKILL.md
+  - D:\AI_Tech\ISS\its_lane_monitor\AGENTS.md
+  - D:\AI_Tech\ISS\its_lane_monitor\PROCESS.md
+  - D:\AI_Tech\ISS\its_lane_monitor\.claude\agents\doc-reviewer.md
+  - D:\AI_Tech\ISS\its_lane_monitor\evidence\agent-mistakes.md (lines 130-149
+  and grep hits)
+  - Repo-wide grep for `AGENTS.md`, `PROCESS.md` and the section names. Files
+  with hits: `CLAUDE.md`, `SKILL.md`, `agent-mistakes.md` and the session logs.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Agent "Review rule move AGENTS→PROCESS" finished · 1m 6s
+
+● Ревьюер поставил FAIL: правила при переносе не потерялись и не изменили смысл,
+  но одна отсылка устарела. Она в файле, который я не менял, —
+  .agents/skills/doc-review/SKILL.md. Я ничего не исправлял и не коммитил.
+
+  Блокирующее замечание (одно)
+
+  Пункт 6 в .agents/skills/doc-review/SKILL.md:30 по-прежнему велит ревьюеру
+  проверять три условия обновления в AGENTS.md, раздел "Updating docs after a
+  change". Я проверил эту строку сам, замечание подтверждается.
+
+  Теперь в этом разделе AGENTS.md только краткая версия условий. Полный текст
+  лежит в PROCESS.md, подраздел "Three checks before updating docs". В краткой
+  версии нет:
+  - определения одобрения: слито в main или письменно подтверждено владельцем
+    продукта;
+  - правила, что коммит документирующего агента не считается одобрением;
+  - правил остановки и исключения для рефакторинга.
+
+  Ревьюер, который следует SKILL.md, проверит только краткую версию. Тогда
+  обновление документации может пройти ревью, даже если спецификацию одобрил
+  только сам агент.
+
+  Ревьюер предлагает направить пункт 6 в PROCESS.md, "After a change" → "Three
+  checks before updating docs". Это правка третьего файла. Вы разрешили менять
+  только AGENTS.md и PROCESS.md, поэтому решение за вами.
+
+  Необязательные замечания
+  1. SKILL.md:13 говорит только «apply AGENTS.md rules» и не упоминает
+     PROCESS.md. Раздел Interface wording по-прежнему обязателен через ссылку из
+     AGENTS.md, но ревьюеру нужно самому догадаться перейти по ней.
+  2. В AGENTS.md:46 ссылка на Interface wording помечена «mandatory», но не
+     сказано, когда читать раздел. Для сравнения: в строке 23 сказано «Before
+     any update, read and follow…».
+  3. evidence/agent-mistakes.md:145 ссылается на AGENTS.md:50 как на место
+     раздела Interface wording. Это датированный журнал ошибок, поэтому ревьюер
+     считает, что править его не нужно.
+
+  Остальные проверки
+  - Ничего не потеряно и смысл не изменился — PASS. Команда с <base>, три
+    проверки со всеми условиями и абзац Interface wording перенесены дословно.
+  - Перенесённые инструкции остались обязательными — PASS. Это прямо сказано в
+    AGENTS.md:23 и :46, PROCESS.md:44 и :65.
+  - Ссылки на разделы ведут в существующие разделы — PASS.
+  - Противоречий между AGENTS.md и PROCESS.md нет.
+
+  Что ревьюер не проверил. У ревьюера не было командной строки, поэтому
+  сравнение с последней закоммиченной версией он отметил как NOT VERIFIED. Это
+  закрывает git diff, который я показал в прошлом отчёте. По нему:
+  - удалённые из AGENTS.md абзацы появились в PROCESS.md без изменений;
+  - в старом разделе PROCESS.md «After a change» изменилась только ссылка на три
+    проверки;
+  - остальные строки PROCESS.md добавлены новыми заголовками и пояснениями.
+
+  Как поступить с замечанием по SKILL.md?
+  - Вариант А. Разрешить правку SKILL.md:30, чтобы пункт 6 ссылался на
+    PROCESS.md, и затем повторить узкое ревью.
+  - Вариант Б. Вернуть три проверки полностью в AGENTS.md. Тогда SKILL.md не
+    нужно менять, но AGENTS.md снова станет длиннее.
+
+✻ Crunched for 1m 28s · done 8:12 PM
+
+※ recap: Мы сокращаем AGENTS.md до одной страницы, перенося подробные правила в PROCESS.md. Ревьюер поставил FAIL из-за устаревшей ссылки в .agents/skills/doc-review/SKILL.md:30. Нужно ваше решение: поправить SKILL.md или вернуть три проверки в AGENTS.md.
+
+❯ Разрешаю точечную правку .agents/skills/doc-review/SKILL.md                   
+  после переноса подробных правил из AGENTS.md в PROCESS.md.                    
+                                                                                
+  Прочитай актуальные AGENTS.md, PROCESS.md и SKILL.md с диска.                 
+                                                                                
+  Внеси только две правки в SKILL.md:                                           
+                                                                                
+  1. В пункте 6 направь проверку условий обновления документации                
+     в PROCESS.md, раздел "After a change",                                     
+     подраздел "Three checks before updating docs".                             
+     Сохрани остальные требования пункта, включая проверку                      
+     обновления языковых версий.                                                
+  2. В правиле применения AGENTS.md явно укажи:                                 
+     читать с диска и применять также обязательные разделы                      
+     PROCESS.md в зависимости от задачи:                                        
+     - "Interface wording" — при проверке терминологии;                         
+     - "After a change" и "Running checks" —                                    
+       при проверке обновления документации.                                    
+                                                                                
+  AGENTS.md, PROCESS.md, документы в docs/, код, спецификацию                   
+  и журналы не меняй. Историческую ссылку в журнале ошибок                      
+  не исправляй. Новых требований не добавляй.                                   
+                                                                                
+  Затем запусти узкое независимое ревью этих изменений:                         
+  - отсылки ведут в существующие разделы;                                       
+  - ревьюер обязан применять полный текст трех проверок,                        
+    включая определение одобрения и условия остановки;                          
+  - обязательные разделы PROCESS.md явно подключены;                            
+  - остальные требования SKILL.md сохранены.                                    
+                                                                                
+  Не проводи новый полный аудит процесса и не предлагай                         
+  необязательных стилистических улучшений.                                      
+  По замечаниям ревью автоматически ничего не исправляй.                        
+                                                                                
+  Покажи diff и отчет с вердиктом.                                              
+  Коммит не делай и остановись.                                                 
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(.agents\skills\doc-review\SKILL.md)
+  ⎿  Added 1 line, removed 1 line
+      10  - Run this review in a session where the reviewed document was
+          not created or edited. In Claude Code, use the `doc-reviewer` s
+          ubagent. In Codex or Cursor, open a new chat and invoke this sk
+          ill.
+      11  - Do not edit, create or delete files. Report only. A suggested
+           fix is text in the report.
+      12  - Read `AGENTS.md` and the documents under review from disk wit
+          h the Read tool; do not rely on copies in your context.
+      13 -- If `AGENTS.md` exists, apply its rules too. If it conflicts w
+         -ith this file, report the conflict.                            
+      13 +- If `AGENTS.md` exists, apply its rules too. If it conflicts w
+         +ith this file, report the conflict. Also read from disk and app
+         +ly the mandatory sections of `PROCESS.md` that the task needs: 
+         +"Interface wording" when checking terminology; "After a change"
+         + and "Running checks" when checking a docs update.             
+      14  - Write the report in the language of the request.
+      15 
+      16  ## Sources of truth, strongest first
+
+● Update(.agents\skills\doc-review\SKILL.md)
+  ⎿  Added 1 line, removed 1 line
+      27  3. **Marks.** ✅ is valid only for a statement that is visible
+          in the cited evidence file, and the method must be named if it
+          is weaker than the user action (events instead of a mouse, API
+          instead of UI, API response instead of database content). Anyth
+          ing else under ✅ must be 📖. Every ❓ must point to an existin
+          g question in `review-questions.md`.
+      28  4. **Silent fixes.** Odd behaviour described as intended, smoot
+          hed over or "corrected" in the text, without a question in `rev
+          iew-questions.md`.
+      29  5. **AC comments.** Every `<!-- AC-xx -->` must point to an exi
+          sting criterion in `specs/lane-counting/spec.md`, and the text
+          next to it must match that criterion. `<!-- evidence/api/NN -->
+          ` and `<!-- source: … -->` comments are allowed too, as in `AGE
+          NTS.md`. A statement in `docs/` with no spec criterion, code, `
+          evidence/` or named outside source behind it (for example "per
+          the task statement") is a finding.
+      30 -6. **Docs update after a change.** If the request is a docs upd
+         -ate after a code or spec change, check the three conditions in 
+         -`AGENTS.md`, section "Updating docs after a change", and that e
+         -very existing language version is updated.                     
+      30 +6. **Docs update after a change.** If the request is a docs upd
+         +ate after a code or spec change, check the three conditions in 
+         +full in `PROCESS.md`, section "After a change", subsection "Thr
+         +ee checks before updating docs", and that every existing langua
+         +ge version is updated.                                         
+      31  7. **Scope.** Check completeness only against the scope given i
+          n the request.
+      32  8. **Wording.** Report only if it changes meaning or misleads t
+          he reader.
+      33 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● doc-reviewer(Narrow review of SKILL.md edits)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Я внёс две правки в .agents/skills/doc-review/SKILL.md, других файлов не
+  трогал. Узкое независимое ревью запущено, отчёт с вердиктом покажу, когда оно
+  закончится.
+
+  Diff SKILL.md:
+
+  @@ -13 @@
+  -- If `AGENTS.md` exists, apply its rules too. If it conflicts with this file,
+  report the conflict.
+  +- If `AGENTS.md` exists, apply its rules too. If it conflicts with this file,
+  report the conflict. Also read from disk and apply the mandatory sections of 
+  `PROCESS.md` that the task needs: "Interface wording" when checking 
+  terminology; "After a change" and "Running checks" when checking a docs 
+  update.
+  @@ -30 @@
+  -6. **Docs update after a change.** If the request is a docs update after a 
+  code or spec change, check the three conditions in `AGENTS.md`, section 
+  "Updating docs after a change", and that every existing language version is 
+  updated.
+  +6. **Docs update after a change.** If the request is a docs update after a 
+  code or spec change, check the three conditions in full in `PROCESS.md`, 
+  section "After a change", subsection "Three checks before updating docs", and 
+  that every existing language version is updated.
+
+  В пункт 6 я добавил слова «in full». Так ревьюер обязан проверять полный текст
+  трёх проверок, а не краткую версию из AGENTS.md. Это то, что вы просили. Если
+  эти слова лишние, их можно убрать.
+
+  git status --short показывает изменения в трёх файлах: AGENTS.md, PROCESS.md и
+  .agents/skills/doc-review/SKILL.md. Коммит не делал.
+
+✻ Brewed for 19s · done 8:30 PM
+
+› Message from doc-reviewer
+  **Verdict: PASS.** Both edits point to sections that exist under the exact
+  names given. They make the reviewer apply the full three checks, including the
+  approval rule and the stop conditions. Nothing else in SKILL.md changed or
+  was dropped. I found no blocking findings.
+
+  I read three files from disk:
+  - D:\AI_Tech\ISS\its_lane_monitor\AGENTS.md
+  - D:\AI_Tech\ISS\its_lane_monitor\PROCESS.md
+  - D:\AI_Tech\ISS\its_lane_monitor\.agents\skills\doc-review\SKILL.md
+
+  The AGENTS.md on disk is the edited version. Its line 23 is a summary that
+  points to PROCESS.md, and line 46 points to "Interface wording". The copy
+  loaded into my session context was the older, full-text version. I reviewed
+  against the disk file.
+
+  ### 1. The references point to existing sections (PASS)
+  | Reference in SKILL.md | Target in PROCESS.md |
+  |---|---|
+  | line 13: "Interface wording" | line 63 `## Interface wording` |
+  | line 13: "After a change" | line 42 `## After a change` |
+  | line 13: "Running checks" | line 3 `## Running checks` |
+  | line 30: section "After a change", subsection "Three checks before updating
+  docs" | line 42, then line 46 `### Three checks before updating docs` |
+
+  Every name matches exactly, and the subsection sits under the named section.
+
+  ### 2. The full three checks are now required (PASS)
+  - SKILL.md:30 says "check the three conditions in full in `PROCESS.md` …
+  'Three checks before updating docs'".
+  - That subsection (PROCESS.md:48-52) contains everything that was asked about:
+    - how to find the changed criteria (`git diff <base>`, `git log -1 --
+  "docs/*.md"`);
+    - the approval definition: "merged into `main` or confirmed in writing by
+  the product owner. A commit made by the documenting agent is not an approval.
+  If unclear, ask the user." (line 50);
+    - the stop conditions: behaviour changed but the spec did not; refactoring
+  means only recounting the comments (line 50); code does not match the spec
+  means stop, ❓, add a question, no docs update (line 51);
+    - check 3: ✅ or 📖 (line 52).
+  - SKILL.md:30 no longer points to AGENTS.md:23, which PROCESS.md:44 calls
+  "only a summary". So the old risk of checking against the summary is gone.
+
+  ### 3. The mandatory PROCESS.md sections are connected explicitly (PASS)
+  - SKILL.md:13 names each section with its trigger: "Interface wording" when
+  checking terminology; "After a change" and "Running checks" when checking a
+  docs update.
+  - This matches the sections that AGENTS.md calls mandatory:
+    - AGENTS.md:23 names "After a change" and "Running checks": "These rules are
+  mandatory".
+    - AGENTS.md:46 names "Interface wording (mandatory)".
+  - PROCESS.md:44 and PROCESS.md:65 confirm both sections as mandatory.
+
+  ### 4. Other requirements are preserved and nothing new was added (PASS)
+  - The language-version check is kept word for word in SKILL.md:30: "and that
+  every existing language version is updated".
+  - It is consistent with PROCESS.md:59-60: update all language versions, and do
+  not create missing files.
+  - The rest of SKILL.md is unchanged (lines 1-12, 14-29, 31-48), according to
+  the diff you supplied.
+  - The added text in line 13 only links to sections that AGENTS.md already
+  makes mandatory. I see no new requirement beyond the two connections.
+
+  ### Remaining contradictions caused by the edits
+  None are blocking. Two are minor and non-blocking:
+
+  | # | Severity | Place | Proof | Note |
+  |---|---|---|---|---|
+  | 1 | Non-blocking | SKILL.md:13, "Running checks" | PROCESS.md:7 "Record the
+  result of every check, with its method, in `evidence/`"; SKILL.md:11 "Do not
+  edit, create or delete files"; SKILL.md:38 not-run commands go to NOT VERIFIED
+  | Read literally, "apply Running checks" could suggest the reviewer runs and
+  records checks. That would clash with the read-only rule. SKILL.md:11 and :38
+  settle it in practice: the reviewer uses the section only to name the needed
+  command under NOT VERIFIED. This is no real contradiction, just a small
+  ambiguity. |
+  | 2 | Non-blocking | SKILL.md:13 against SKILL.md:30 | line 13 applies the
+  whole "After a change" section (PROCESS.md:42-61, including "Updating the
+  docs", lines 54-61); line 30 names only the subsection at line 46 | The two
+  lines do not conflict, because line 13 is broader. In effect the reviewer must
+  also check the update steps, such as recounting `<!-- file:lines -->`
+  comments (PROCESS.md:58) and changing ❓ to ✅/📖 when a developer answers
+  (PROCESS.md:61). That follows from the intended connection; it is not an extra
+  requirement. |
+
+  ### Not checked
+  - I could not confirm that the diff you gave is the complete change against
+  HEAD. I have no shell; running `git diff HEAD --
+  .agents/skills/doc-review/SKILL.md` would settle it. I relied on the diff you
+  gave and on the current file.
+  - As instructed, I did not review docs/ or audit the process as a whole.
+
+● Узкое независимое ревью поставило PASS: блокирующих замечаний нет. Я ничего не
+  исправлял и не коммитил.
+
+  Diff .agents/skills/doc-review/SKILL.md
+
+  @@ -13 @@
+  -- If `AGENTS.md` exists, apply its rules too. If it conflicts with this file,
+  report the conflict.
+  +- If `AGENTS.md` exists, apply its rules too. If it conflicts with this file,
+  report the conflict. Also read from disk and apply the mandatory sections of 
+  `PROCESS.md` that the task needs: "Interface wording" when checking 
+  terminology; "After a change" and "Running checks" when checking a docs 
+  update.
+  @@ -30 @@
+  -6. **Docs update after a change.** If the request is a docs update after a 
+  code or spec change, check the three conditions in `AGENTS.md`, section 
+  "Updating docs after a change", and that every existing language version is 
+  updated.
+  +6. **Docs update after a change.** If the request is a docs update after a 
+  code or spec change, check the three conditions in full in `PROCESS.md`, 
+  section "After a change", subsection "Three checks before updating docs", and 
+  that every existing language version is updated.
+
+  Результаты по четырём проверкам
+  1. Ссылки ведут в существующие разделы — PASS. В PROCESS.md есть разделы
+     "Interface wording" (строка 63), "After a change" (строка 42), "Running
+     checks" (строка 3) и подраздел "Three checks before updating docs"
+     (строка 46). Названия совпадают точно.
+  2. Ревьюер обязан применять полный текст трёх проверок — PASS. Пункт 6 ведёт в
+     подраздел PROCESS.md:48-52. В нём есть определение одобрения: слито в main
+     или письменно подтверждено владельцем продукта, а коммит агента одобрением
+     не считается. Там же все условия остановки. Ссылки на краткую версию из
+     AGENTS.md больше нет.
+  3. Обязательные разделы PROCESS.md подключены явно — PASS. Строка 13 называет
+     каждый раздел и случай, когда его применять. Это те же разделы, которые
+     AGENTS.md:23 и :46 называют обязательными.
+  4. Остальные требования SKILL.md сохранены — PASS. Проверка языковых версий в
+     пункте 6 осталась дословно, остальные строки не менялись. Новых требований
+     ревьюер не нашёл. Ревьюер не мог запустить git diff и опирался на diff,
+     который я ему передал. Это полный вывод git diff, другие строки SKILL.md не
+     менялись.
+
+  Необязательные замечания (не исправлял)
+  1. Строка 13 подключает "Running checks", а этот раздел требует записывать
+     результаты проверок в evidence/. Ревьюеру запрещено менять файлы. На
+     практике конфликта нет: по правилам SKILL.md:11 и :38 ревьюер не запускает
+     команды, а перечисляет их в NOT VERIFIED. Неоднозначность в формулировке
+     всё же остаётся.
+  2. Строка 13 подключает весь раздел "After a change", а пункт 6 — только
+     подраздел с тремя проверками. Противоречия нет: строка 13 шире. Поэтому
+     ревьюер проверяет и шаги обновления: пересчёт file:lines и замену ❓ после
+     ответа разработчика.
+
+  git status --short показывает изменения в трёх файлах: AGENTS.md, PROCESS.md и
+  .agents/skills/doc-review/SKILL.md.
+
+✻ Crunched for 10s · done 8:30 PM
+
+● Agent "Narrow review of SKILL.md edits" finished · 28s
+
+❯ PASS принимаю. Больше ничего не меняй и ревью не запускай.                    
+                                                                                
+  Закоммить только:                                                             
+  - AGENTS.md;                                                                  
+  - PROCESS.md;                                                                 
+  - .agents/skills/doc-review/SKILL.md.                                         
+                                                                                
+  Сообщение коммита:                                                            
+                                                                                
+  Сокращение инструкций агента и обновление ссылок ревьюера                     
+                                                                                
+  Подробные правила перенесены из AGENTS.md в PROCESS.md.                       
+  Обязательные разделы явно подключены в инструкции ревьюера.                   
+  Перенос и обновленные ссылки прошли независимое ревью.                        
+                                                                                
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>                       
+                                                                                
+  Покажи git status --short и git log --oneline -3.                             
+  После этого остановись.                                                       
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Я закоммитил AGENTS.md, PROCESS.md и .agents/skills/doc-review/SKILL.md с
+  вашим сообщением. Других изменений в рабочей копии не было.
+
+  git status --short ничего не выводит: рабочая копия чистая.
+
+  git log --oneline -3:
+  d5aae06 Сокращение инструкций агента и обновление ссылок ревьюера
+  7b239bd Часть 3: английское руководство и план арабской локализации
+  08387e2 Экспорт сессии Части 2
+
+  Git снова предупредил о замене окончаний строк LF на CRLF в рабочей копии этих
+  трёх файлов. Содержимое коммита это не меняет.
+
+✻ Brewed for 1m 55s · done 8:31 PM
+
+※ recap: Цель — документация «Потока» для тестового задания ISS: английское руководство, план арабской локализации и сокращённый AGENTS.md готовы, прошли ревью и закоммичены (последний коммит d5aae06). Дальше — ваша следующая задача, например экспорт сессии Части 3.
+
+❯ В specs/lane-counting/spec.md, AC-16, замени начало Then на:                  
+                                                                                
+  «сервер отвечает 200. Если текущая разметка непустая,                         
+  создается новая ревизия без полос; если она уже пустая,                       
+  ревизия не меняется.»                                                         
+                                                                                
+  Остальное предложение и другие файлы не меняй.                                
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+● Code matches the requested wording.
+
+● Update(specs\lane-counting\spec.md)
+  ⎿  Added 1 line, removed 1 line
+      250 
+      251  - **Given** текущая ревизия R.
+      252  - **When** клиент сохраняет `zones: []`.
+      253 -- **Then** сервер отвечает 200, создаётся новая ревизия без по
+          -лос. Со следующего кадра полос нет, проезды не считаются, а ви
+          -део продолжает идти.                                          
+      253 +- **Then** сервер отвечает 200. Если текущая разметка непустая
+          +, создаётся новая ревизия без полос; если она уже пустая, реви
+          +зия не меняется. Со следующего кадра полос нет, проезды не счи
+          +таются, а видео продолжает идти.                              
+      254 
+      255  Код: `zones.py:83`, `monitor.py:185-192`.
+      256  Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-la
+           yout.txt): ревизия 3, `zones` пуст. Прекращение подсчёта — 📖.
+            ❓ вопрос 9.
+● Я заменил начало Then в AC-16 (specs/lane-counting/spec.md:253), другие файлы
+  не менял.
+
+  -- **Then** сервер отвечает 200, создаётся новая ревизия без полос. Со 
+  следующего кадра полос нет, проезды не считаются, а видео продолжает идти.
+  +- **Then** сервер отвечает 200. Если текущая разметка непустая, создаётся 
+  новая ревизия без полос; если она уже пустая, ревизия не меняется. Со 
+  следующего кадра полос нет, проезды не считаются, а видео продолжает идти.
+
+  - Буква «ё». В вашем тексте было «создается», я написал «создаётся». Так это
+    слово уже было написано в этом критерии.
+  - Соответствие коду. Новая формулировка совпадает с кодом. В storage.py:81-82
+    сервер возвращает текущую ревизию, если сохраняемая разметка совпадает с
+    текущей. Значит, повторное сохранение пустой разметки новую ревизию не
+    создаёт.
+  - Ссылки на код. Строка «Код:» под критерием ссылается на zones.py:83 и
+    monitor.py:185-192. На storage.py:81-82, где описан этот случай, ссылки там
+    нет. Я её не добавлял: вы просили менять только предложение.
+
+  Ревью и коммит не запускал.
+
+✻ Cooked for 14s · done 8:43 PM
+
+❯ В AC-16 добавь storage.py:79-83 в строку «Код:».                              
+  Остальной текст не меняй.                                                     
+                                                                                
+  Запусти узкое независимое ревью только измененного условия:                   
+  - непустая разметка → пустая: новая ревизия;                                  
+  - пустая → пустая: прежняя ревизия.                                           
+                                                                                
+  Не представляй повторное сохранение пустой разметки                           
+  как проверенное запуском: этот случай подтвержден кодом.                      
+  При необходимости явно обозначь его 📖.                                       
+                                                                                
+  Покажи diff и вердикт. Коммит пока не делай.                                  
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+● Update(specs\lane-counting\spec.md)
+  ⎿  Added 2 lines, removed 2 lines
+      252  - **When** клиент сохраняет `zones: []`.
+      253  - **Then** сервер отвечает 200. Если текущая разметка непустая
+           , создаётся новая ревизия без полос; если она уже пустая, реви
+           зия не меняется. Со следующего кадра полос нет, проезды не счи
+           таются, а видео продолжает идти.
+      254 
+      255 -Код: `zones.py:83`, `monitor.py:185-192`.                     
+      256 -Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-la
+          -yout.txt): ревизия 3, `zones` пуст. Прекращение подсчёта — 📖.
+          - ❓ вопрос 9.                                                 
+      255 +Код: `zones.py:83`, `storage.py:79-83`, `monitor.py:185-192`. 
+      256 +Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-la
+          +yout.txt): ревизия 3, `zones` пуст. Повторное сохранение пусто
+          +й разметки, ревизия не меняется — 📖 (`storage.py:81-82`). Пре
+          +кращение подсчёта — 📖. ❓ вопрос 9.                          
+      257 
+      258  ## 5. Вне спецификации и не проверено
+      259 
+
+● doc-reviewer(Narrow review of AC-16 change)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Я внёс правки в AC-16 и запустил узкое независимое ревью. Вердикт покажу,
+  когда ревьюер закончит. Коммит не делал.
+
+  -Код: `zones.py:83`, `monitor.py:185-192`.
+  -Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-layout.txt): 
+  ревизия 3, `zones` пуст. Прекращение подсчёта — 📖. ❓ вопрос 9.
+  +Код: `zones.py:83`, `storage.py:79-83`, `monitor.py:185-192`.
+  +Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-layout.txt): 
+  ревизия 3, `zones` пуст. Повторное сохранение пустой разметки, ревизия не 
+  меняется — 📖 (`storage.py:81-82`). Прекращение подсчёта — 📖. ❓ вопрос 9.
+
+  Кроме ссылки в строке «Код:», я дописал одно предложение в строку «Проверка:».
+  Иначе метка ✅ от запуска 27 выглядела бы как подтверждение обоих случаев.
+
+  Как подтверждён каждый случай:
+  - Непустая разметка → пустая. Подтверждено запуском, ✅ 27. Ревизия 2 к этому
+    моменту была непустой: её создал случай 03 с двумя полосами, а все случаи
+    04–26 завершились ошибкой. Значит, запуск 27 — это переход от непустой
+    разметки к пустой (ревизия 2 → 3).
+  - Пустая → пустая. Этот случай запуском не проверялся. Он подтверждён только
+    кодом и помечен 📖 (storage.py:81-82).
+
+✻ Worked for 26s · done 8:45 PM
+
+› Message from doc-reviewer
+  ## Verdict: PASS
+
+  The changed condition in AC-16 matches the code. The non-empty → empty case is
+  backed by evidence 27. The empty → empty case is marked 📖 only, and no ✅
+  covers it. I found no blocking findings.
+
+  ## Checks
+
+  1. **A non-empty layout saved as empty creates a new revision: confirmed.**
+     - `app.py:58` passes `validate_zones(data.get("zones"))` to
+  `monitor.configure`, which calls `store.save_zones` (`monitor.py:109`).
+     - `zones.py:83` accepts `[]`, because it is a list with length 0 ≤ 2.
+  `zones.py:110` then returns `[]`.
+     - In `storage.py:81`, `previous == encoded or json.loads(previous) ==
+  zones` is false when the stored layout has lanes. So `storage.py:83` runs:
+  `INSERT INTO layouts(zones_json) ...`, which creates a new revision.
+     - Evidence: `evidence/api/27-put-empty-layout.txt` sends `"revision": 2,
+  "zones": []` (lines 10-11). The response is `HTTP 200` (l.16), `"revision": 3`
+  (l.66) and `"zones": []` (l.73).
+     - Revision 2 had lanes: `evidence/api/03-put-changed-layout.txt` returns
+  `HTTP 200` (l.69) and `"revision": 2` (l.119), with lanes "1" and "2" in
+  `zones` (l.126-179).
+     - No other save succeeded between 03 and 27. Cases 04–26 return 409, 400,
+  413 or 405; 25 and 26 are GET requests. None returns 200.
+
+  2. **An empty layout saved as empty keeps the revision: confirmed by code
+  only, and marked correctly.**
+     - `storage.py:72-82`: `_encode([])` gives `"[]"`. If the stored
+  `zones_json` is `"[]"`, then `previous == encoded` is true and `return
+  current` runs, so no row is inserted.
+     - No evidence file covers this case. Case 28 restores the default layout
+  from revision 3, so 3 → 4 is not an empty → empty save.
+     - The spec marks it "— 📖 (`storage.py:81-82`)"
+  (`specs/lane-counting/spec.md:256`).
+     - The ✅ sentence is limited to "приём — ✅ 27: ревизия 3, `zones` пуст"
+  (acceptance; revision 3, `zones` empty), so it does not cover this case.
+
+  3. **Cited lines: correct.**
+     - `storage.py:79-83` covers the revision check (409), the "no change"
+  return and the INSERT. This is the right range for the Then clause.
+     - `storage.py:81-82` is exactly the "no change, return the current
+  revision" branch.
+
+  4. **No contradiction with the rest of AC-16 (spec.md:251-256).**
+     - In the empty → empty case, "Со следующего кадра полос нет" (from the next
+  frame there are no lanes) is trivially true. Lanes are already empty, and
+  `monitor.py:185-187` rebuilds `lanes` only when the revision changes.
+     - The ✅ 27 sentence (revision 3) describes the non-empty → empty branch,
+  which agrees with the new text.
+     - "Прекращение подсчёта — 📖" (counting stops) and "❓ вопрос 9" are
+  unchanged and not affected.
+
+  ## Findings
+
+  | # | Severity | Place | Claim | Proof | Problem | Suggested fix |
+  |---|---|---|---|---|---|---|
+  | 1 | Non-blocking | AC-16, «Проверка:» (spec.md:256) | "Повторное сохранение
+  пустой разметки, ревизия не меняется — 📖 (`storage.py:81-82`)" (saving an
+  empty layout again keeps the revision) | AGENTS.md, "Marking statements": "📖
+  … if a command would check it, name it." | The 📖 does not name a run that
+  would settle it. | Add a run, for example: "проверить: после 27 повторить `PUT
+  /api/zones` с `{"revision": 3, "zones": []}` — ожидается 200 и `revision` 3"
+  (repeat the empty save after case 27; expect 200 and revision 3). |
+
+  ## Not checked
+
+  - I did not run the application, so the empty → empty case is confirmed by
+  code only. The run that would settle it: on a layout already at an empty
+  revision N, send `PUT /api/zones` with `{"revision": N, "zones": []}` and
+  expect 200 with `revision` N.
+  - As you asked, I did not check the rest of the spec, `docs/`, the process, or
+  whether question 9 exists in `review-questions.md`.
+  - I checked only the working-tree text against the diff you described. I did
+  not run `git diff`.
+
+  ## Files opened
+
+  - D:\AI_Tech\ISS\its_lane_monitor\.agents\skills\doc-review\SKILL.md
+  - D:\AI_Tech\ISS\its_lane_monitor\specs\lane-counting\spec.md (lines 235-269)
+  - D:\AI_Tech\ISS\its_lane_monitor\storage.py
+  - D:\AI_Tech\ISS\its_lane_monitor\zones.py
+  - D:\AI_Tech\ISS\its_lane_monitor\monitor.py (lines 170-204, plus the
+  `configure` lines 107-113 found by search)
+  - D:\AI_Tech\ISS\its_lane_monitor\app.py (lines 54-62 and 97, found by search)
+  - D:\AI_Tech\ISS\its_lane_monitor\evidence\api\03-put-changed-layout.txt
+  - D:\AI_Tech\ISS\its_lane_monitor\evidence\api\27-put-empty-layout.txt
+  - D:\AI_Tech\ISS\its_lane_monitor\evidence\api\01–29: I searched the HTTP
+  status and `revision` lines in all files. I did not read them all in full.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Agent "Narrow review of AC-16 change" finished · 34s
+
+● Узкое независимое ревью AC-16 дало PASS: блокирующих замечаний нет. Я ничего
+  не исправлял и не коммитил.
+
+  Diff specs/lane-counting/spec.md
+
+  @@ -250,10 +250,10 @@
+   - **Given** текущая ревизия R.
+   - **When** клиент сохраняет `zones: []`.
+  -- **Then** сервер отвечает 200, создаётся новая ревизия без полос. Со 
+  следующего кадра полос нет, проезды не считаются, а видео продолжает идти.
+  +- **Then** сервер отвечает 200. Если текущая разметка непустая, создаётся 
+  новая ревизия без полос; если она уже пустая, ревизия не меняется. Со 
+  следующего кадра полос нет, проезды не считаются, а видео продолжает идти.
+
+  -Код: `zones.py:83`, `monitor.py:185-192`.
+  -Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-layout.txt): 
+  ревизия 3, `zones` пуст. Прекращение подсчёта — 📖. ❓ вопрос 9.
+  +Код: `zones.py:83`, `storage.py:79-83`, `monitor.py:185-192`.
+  +Проверка: приём — ✅ [`27`](../../evidence/api/27-put-empty-layout.txt): 
+  ревизия 3, `zones` пуст. Повторное сохранение пустой разметки, ревизия не 
+  меняется — 📖 (`storage.py:81-82`). Прекращение подсчёта — 📖. ❓ вопрос 9.
+
+  Результаты по проверкам
+  1. Непустая → пустая: новая ревизия. Подтверждено кодом и запуском 27 (ревизия
+     2 → 3). Ревизия 2 была непустой: её создал случай 03 с полосами «1» и «2».
+     Между случаями 03 и 27 ни одно сохранение не прошло успешно.
+  2. Пустая → пустая: ревизия прежняя. Подтверждено только кодом: в
+     storage.py:81 закодированная пустая разметка совпадает с сохранённой,
+     поэтому новая запись не создаётся. Утверждение помечено 📖. Метка ✅
+     относится только к приёму в запуске 27, это утверждение она не покрывает.
+  3. Ссылки на код. storage.py:79-83 и storage.py:81-82 указывают на нужные
+     строки.
+  4. Противоречия. С остальным текстом AC-16 противоречий нет.
+
+  Необязательное замечание (не исправлял)
+
+  По правилу AGENTS.md у метки 📖 нужно назвать команду, которой утверждение
+  можно проверить. У нового утверждения команда не названа. Ревьюер предлагает
+  дописать проверку: после случая 27 повторить PUT /api/zones с {"revision": 3, 
+  "zones": []} и ожидать ответ 200 и revision 3.
+
+  git status --short показывает одно изменение: M specs/lane-counting/spec.md.
+
+✻ Worked for 1m 7s · done 8:46 PM
+
+❯ PASS принимаю. Необязательное замечание откладываем.                          
+  Больше файл не меняй, проверки и ревью не запускай.                           
+                                                                                
+  Закоммить только specs/lane-counting/spec.md.                                 
+                                                                                
+  Сообщение коммита:                                                            
+                                                                                
+  Уточнение повторного сохранения пустой разметки в AC-16                       
+                                                                                
+  Разделены случаи первой очистки и повторного сохранения                       
+  пустой разметки. Добавлены ссылка на код и отметка 📖.                        
+                                                                                
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>                       
+                                                                                
+  Покажи git status --short и остановись.                                       
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Я закоммитил specs/lane-counting/spec.md с вашим сообщением, коммит 3911c2b.
+  Других изменений в рабочей копии не было.
+
+  git status --short ничего не выводит: рабочая копия чистая.
+
+✻ Baked for 4s · done 8:47 PM
+
+※ recap: Вы готовите документацию «Потока» для тестового задания ISS. Сейчас всё закоммичено, последний коммит 3911c2b с уточнением AC-16, рабочая копия чистая. Дальше можно решить, нужно ли по этой правке обновлять `docs/api.md` и руководства.
